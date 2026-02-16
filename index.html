@@ -1,0 +1,2166 @@
+<\!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makani - B2B Space Rental Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+/* ==================== RESET & BASE ==================== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', 'Tajawal', sans-serif; color: #222; background: #fff; line-height: 1.6; }
+body[dir="rtl"] { font-family: 'Tajawal', 'Inter', sans-serif; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+input, select, textarea { font-family: inherit; outline: none; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+
+/* ==================== VARIABLES ==================== */
+:root {
+    --primary: #0A8A6B;
+    --primary-dark: #067a5e;
+    --primary-light: #e6f7f2;
+    --accent: #F5A623;
+    --accent-dark: #e0951a;
+    --dark: #1a1a2e;
+    --gray-900: #222;
+    --gray-700: #555;
+    --gray-500: #888;
+    --gray-300: #ccc;
+    --gray-200: #e5e5e5;
+    --gray-100: #f5f5f5;
+    --white: #fff;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+    --shadow-xl: 0 20px 60px rgba(0,0,0,0.15);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --transition: all 0.3s ease;
+    --max-width: 1280px;
+}
+
+/* ==================== UTILITY ==================== */
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+.section-padding { padding: 80px 0; }
+.text-center { text-align: center; }
+.text-primary { color: var(--primary); }
+.text-accent { color: var(--accent); }
+.bg-light { background: var(--gray-100); }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-8 { gap: 8px; }
+.gap-16 { gap: 16px; }
+.gap-24 { gap: 24px; }
+.gap-32 { gap: 32px; }
+.grid { display: grid; }
+
+/* ==================== NAVBAR ==================== */
+.navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,0.97); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gray-200);
+    transition: var(--transition);
+}
+.navbar.scrolled { box-shadow: var(--shadow-md); }
+.navbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px; max-width: var(--max-width); margin: 0 auto; padding: 0 24px;
+}
+.navbar-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 24px; font-weight: 800; color: var(--primary);
+}
+.navbar-logo .logo-icon {
+    width: 40px; height: 40px; background: var(--primary);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 20px;
+}
+.navbar-links { display: flex; align-items: center; gap: 32px; }
+.navbar-links a {
+    font-size: 15px; font-weight: 500; color: var(--gray-700);
+    transition: var(--transition); position: relative;
+}
+.navbar-links a:hover, .navbar-links a.active { color: var(--primary); }
+.navbar-links a.active::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 2px; background: var(--primary); border-radius: 2px;
+}
+.navbar-actions { display: flex; align-items: center; gap: 16px; }
+.lang-toggle {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 20px;
+    border: 1px solid var(--gray-300); font-size: 13px; font-weight: 500;
+    color: var(--gray-700); transition: var(--transition);
+}
+.lang-toggle:hover { border-color: var(--primary); color: var(--primary); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 24px; border-radius: var(--radius-sm); font-weight: 600; font-size: 14px; transition: var(--transition); }
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-outline { border: 2px solid var(--primary); color: var(--primary); }
+.btn-outline:hover { background: var(--primary); color: white; }
+.btn-accent { background: var(--accent); color: white; }
+.btn-accent:hover { background: var(--accent-dark); }
+.btn-lg { padding: 14px 32px; font-size: 16px; border-radius: var(--radius-md); }
+.btn-sm { padding: 6px 16px; font-size: 13px; }
+.btn-white { background: white; color: var(--primary); }
+.btn-white:hover { background: var(--gray-100); }
+
+/* Mobile menu */
+.mobile-menu-btn { display: none; font-size: 24px; color: var(--gray-700); padding: 8px; }
+.mobile-menu {
+    display: none; position: fixed; top: 72px; left: 0; right: 0; bottom: 0;
+    background: white; z-index: 999; padding: 24px;
+    flex-direction: column; gap: 8px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+    padding: 14px 16px; font-size: 16px; font-weight: 500;
+    border-radius: var(--radius-sm); color: var(--gray-700);
+}
+.mobile-menu a:hover, .mobile-menu a.active { background: var(--primary-light); color: var(--primary); }
+
+/* ==================== HERO ==================== */
+.hero {
+    position: relative; min-height: 600px; padding-top: 72px;
+    background: linear-gradient(135deg, #0A8A6B 0%, #067a5e 50%, #055c47 100%);
+    overflow: hidden; display: flex; align-items: center;
+}
+.hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.05)" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,122.7C960,117,1056,171,1152,197.3C1248,224,1344,224,1392,224L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+    background-size: cover;
+}
+.hero-content { position: relative; z-index: 2; max-width: 700px; color: white; padding: 60px 0; }
+.hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+    padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500;
+    margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.2);
+}
+.hero h1 { font-size: 48px; font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
+.hero p { font-size: 18px; opacity: 0.9; margin-bottom: 36px; line-height: 1.7; }
+.hero-stats { display: flex; gap: 40px; margin-top: 48px; }
+.hero-stat { text-align: center; }
+.hero-stat-value { font-size: 32px; font-weight: 800; }
+.hero-stat-label { font-size: 13px; opacity: 0.8; margin-top: 4px; }
+.hero-visual {
+    position: absolute; right: -40px; top: 50%; transform: translateY(-50%);
+    width: 500px; height: 500px; z-index: 1;
+}
+.hero-float-card {
+    position: absolute; background: white; border-radius: var(--radius-md);
+    padding: 16px 20px; box-shadow: var(--shadow-xl); color: var(--gray-900);
+    animation: float 3s ease-in-out infinite;
+}
+.hero-float-card:nth-child(1) { top: 60px; right: 80px; animation-delay: 0s; }
+.hero-float-card:nth-child(2) { top: 200px; right: 20px; animation-delay: 0.5s; }
+.hero-float-card:nth-child(3) { top: 340px; right: 100px; animation-delay: 1s; }
+.hero-float-card .card-icon { font-size: 24px; margin-bottom: 8px; }
+.hero-float-card .card-title { font-size: 14px; font-weight: 700; }
+.hero-float-card .card-sub { font-size: 12px; color: var(--gray-500); }
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ==================== SEARCH BAR ==================== */
+.search-bar {
+    background: white; border-radius: var(--radius-lg); padding: 8px;
+    box-shadow: var(--shadow-xl); display: flex; align-items: center;
+    max-width: 800px; border: 1px solid var(--gray-200);
+}
+.search-field {
+    flex: 1; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px;
+    border-right: 1px solid var(--gray-200); min-width: 0;
+}
+.search-field:last-of-type { border-right: none; }
+.search-field label { font-size: 11px; font-weight: 700; color: var(--gray-700); text-transform: uppercase; letter-spacing: 0.5px; }
+.search-field input, .search-field select {
+    border: none; font-size: 14px; color: var(--gray-900); background: transparent; width: 100%;
+}
+.search-field input::placeholder { color: var(--gray-500); }
+.search-btn {
+    background: var(--primary); color: white; border-radius: var(--radius-sm);
+    padding: 14px 24px; font-size: 16px; display: flex; align-items: center; gap: 8px;
+    font-weight: 600; white-space: nowrap; transition: var(--transition);
+}
+.search-btn:hover { background: var(--primary-dark); }
+
+/* ==================== CATEGORIES ==================== */
+.categories-bar {
+    display: flex; gap: 24px; overflow-x: auto; padding: 20px 0;
+    border-bottom: 1px solid var(--gray-200); scrollbar-width: none;
+}
+.categories-bar::-webkit-scrollbar { display: none; }
+.category-item {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 10px 16px; border-radius: var(--radius-sm); cursor: pointer;
+    transition: var(--transition); white-space: nowrap; min-width: fit-content;
+    border-bottom: 2px solid transparent;
+}
+.category-item:hover { color: var(--primary); }
+.category-item.active { color: var(--primary); border-bottom-color: var(--primary); }
+.category-item i { font-size: 22px; }
+.category-item span { font-size: 12px; font-weight: 600; }
+
+/* ==================== LISTING CARDS ==================== */
+.listings-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 24px; padding: 24px 0;
+}
+.listing-card {
+    border-radius: var(--radius-md); overflow: hidden;
+    transition: var(--transition); cursor: pointer;
+    background: white;
+}
+.listing-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.listing-card-img {
+    position: relative; height: 200px; overflow: hidden;
+    background: linear-gradient(135deg, var(--primary-light), #d4edda);
+}
+.listing-card-img .img-placeholder {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 48px; color: var(--primary); opacity: 0.3;
+}
+.listing-card-img .badge {
+    position: absolute; top: 12px; left: 12px;
+    background: white; padding: 4px 10px; border-radius: 6px;
+    font-size: 12px; font-weight: 600; box-shadow: var(--shadow-sm);
+}
+.listing-card-img .wishlist {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(0,0,0,0.3); backdrop-filter: blur(4px);
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 14px; transition: var(--transition);
+}
+.listing-card-img .wishlist:hover { background: rgba(0,0,0,0.6); }
+.listing-card-img .wishlist.liked { color: #ff385c; }
+.listing-card-body { padding: 16px; }
+.listing-card-body .location { font-size: 13px; color: var(--gray-500); margin-bottom: 4px; display: flex; align-items: center; gap: 4px; }
+.listing-card-body h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+.listing-card-body .rating { display: flex; align-items: center; gap: 4px; font-size: 13px; margin-bottom: 8px; }
+.listing-card-body .rating i { color: var(--accent); }
+.listing-card-body .amenities { display: flex; gap: 12px; font-size: 12px; color: var(--gray-500); margin-bottom: 12px; flex-wrap: wrap; }
+.listing-card-body .amenities span { display: flex; align-items: center; gap: 4px; }
+.listing-card-body .price { font-size: 18px; font-weight: 700; color: var(--primary); }
+.listing-card-body .price span { font-size: 13px; font-weight: 400; color: var(--gray-500); }
+
+/* ==================== FILTERS SIDEBAR ==================== */
+.listings-layout { display: grid; grid-template-columns: 280px 1fr; gap: 32px; }
+.filters-sidebar {
+    position: sticky; top: 96px; height: fit-content;
+    background: white; border-radius: var(--radius-md);
+    border: 1px solid var(--gray-200); padding: 24px;
+}
+.filter-group { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--gray-200); }
+.filter-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.filter-group h4 { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-chip {
+    padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500;
+    border: 1px solid var(--gray-300); transition: var(--transition); cursor: pointer;
+}
+.filter-chip:hover, .filter-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+.price-range { display: flex; align-items: center; gap: 12px; }
+.price-range input {
+    flex: 1; padding: 10px; border: 1px solid var(--gray-300);
+    border-radius: var(--radius-sm); font-size: 14px;
+}
+.price-range span { color: var(--gray-500); }
+.filter-checkbox { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer; font-size: 14px; }
+.filter-checkbox input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); }
+
+/* ==================== DETAIL PAGE ==================== */
+.detail-hero { padding-top: 96px; }
+.detail-gallery {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    border-radius: var(--radius-lg); overflow: hidden; height: 400px;
+}
+.detail-gallery .gallery-main {
+    background: linear-gradient(135deg, var(--primary-light), #d4edda);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px; color: var(--primary); opacity: 0.3;
+}
+.detail-gallery .gallery-side { display: grid; grid-template-rows: 1fr 1fr; gap: 8px; }
+.detail-gallery .gallery-side div {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px; color: var(--primary); opacity: 0.3;
+}
+.detail-content { display: grid; grid-template-columns: 1fr 380px; gap: 48px; padding: 32px 0; }
+.detail-info h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+.detail-info .meta { display: flex; align-items: center; gap: 16px; font-size: 14px; color: var(--gray-500); margin-bottom: 24px; flex-wrap: wrap; }
+.detail-info .meta span { display: flex; align-items: center; gap: 4px; }
+.detail-section { margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--gray-200); }
+.detail-section h2 { font-size: 20px; font-weight: 700; margin-bottom: 16px; }
+.detail-section p { color: var(--gray-700); line-height: 1.8; }
+.amenities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.amenity-item { display: flex; align-items: center; gap: 12px; padding: 8px 0; font-size: 14px; }
+.amenity-item i { font-size: 18px; color: var(--primary); width: 24px; text-align: center; }
+
+/* Booking card */
+.booking-card {
+    position: sticky; top: 96px; background: white;
+    border: 1px solid var(--gray-200); border-radius: var(--radius-lg);
+    padding: 28px; box-shadow: var(--shadow-lg); height: fit-content;
+}
+.booking-card .price-display { font-size: 24px; font-weight: 800; margin-bottom: 24px; }
+.booking-card .price-display span { font-size: 14px; font-weight: 400; color: var(--gray-500); }
+.booking-form-group { margin-bottom: 16px; }
+.booking-form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.booking-form-group input, .booking-form-group select, .booking-form-group textarea {
+    width: 100%; padding: 12px; border: 1px solid var(--gray-300);
+    border-radius: var(--radius-sm); font-size: 14px; transition: var(--transition);
+}
+.booking-form-group input:focus, .booking-form-group select:focus, .booking-form-group textarea:focus {
+    border-color: var(--primary); box-shadow: 0 0 0 3px rgba(10,138,107,0.1);
+}
+.booking-dates { display: grid; grid-template-columns: 1fr 1fr; }
+.booking-dates .booking-form-group:first-child input { border-radius: var(--radius-sm) 0 0 var(--radius-sm); border-right: none; }
+.booking-dates .booking-form-group:last-child input { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.booking-summary { margin: 20px 0; padding: 16px; background: var(--gray-100); border-radius: var(--radius-sm); }
+.booking-summary .line { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; }
+.booking-summary .line.total { font-weight: 700; font-size: 16px; border-top: 1px solid var(--gray-300); padding-top: 12px; margin-top: 8px; }
+
+/* ==================== PAYMENT PAGE ==================== */
+.payment-page { padding-top: 96px; min-height: 100vh; background: var(--gray-100); }
+.payment-container { max-width: 900px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: 1fr 360px; gap: 32px; }
+.payment-form-card { background: white; border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-md); }
+.payment-form-card h2 { font-size: 22px; font-weight: 700; margin-bottom: 24px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.card-input-group { position: relative; }
+.card-input-group i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--gray-500); }
+.card-brands { display: flex; gap: 8px; margin-bottom: 16px; }
+.card-brands img, .card-brands .card-brand {
+    height: 32px; padding: 4px 8px; border: 1px solid var(--gray-200);
+    border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--gray-500);
+    display: flex; align-items: center;
+}
+.order-summary { background: white; border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-md); height: fit-content; position: sticky; top: 96px; }
+.order-summary h3 { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+.order-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--gray-200); }
+.order-item-img { width: 80px; height: 60px; border-radius: var(--radius-sm); background: var(--primary-light); display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--primary); opacity: 0.4; flex-shrink: 0; }
+.order-item-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.order-item-info p { font-size: 12px; color: var(--gray-500); }
+
+/* ==================== SECTION STYLES ==================== */
+.section-header { text-align: center; max-width: 600px; margin: 0 auto 48px; }
+.section-header .overline { font-size: 13px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+.section-header h2 { font-size: 36px; font-weight: 800; margin-bottom: 12px; line-height: 1.2; }
+.section-header p { font-size: 16px; color: var(--gray-500); }
+
+/* How it works */
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.step-card { text-align: center; padding: 32px 24px; }
+.step-number {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--primary-light); color: var(--primary);
+    font-size: 24px; font-weight: 800; display: flex;
+    align-items: center; justify-content: center; margin: 0 auto 20px;
+}
+.step-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.step-card p { font-size: 14px; color: var(--gray-500); line-height: 1.6; }
+
+/* Featured spaces */
+.featured-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+/* Testimonials */
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.testimonial-card {
+    background: white; padding: 28px; border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200);
+}
+.testimonial-card .stars { color: var(--accent); font-size: 14px; margin-bottom: 12px; }
+.testimonial-card p { font-size: 14px; color: var(--gray-700); margin-bottom: 16px; line-height: 1.7; font-style: italic; }
+.testimonial-card .author { display: flex; align-items: center; gap: 12px; }
+.testimonial-card .avatar {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--primary-light);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: var(--primary); font-size: 16px;
+}
+.testimonial-card .author-info h4 { font-size: 14px; font-weight: 600; }
+.testimonial-card .author-info span { font-size: 12px; color: var(--gray-500); }
+
+/* CTA Section */
+.cta-section {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white; text-align: center; padding: 80px 24px;
+    border-radius: var(--radius-xl); margin: 40px auto; max-width: var(--max-width);
+}
+.cta-section h2 { font-size: 36px; font-weight: 800; margin-bottom: 16px; }
+.cta-section p { font-size: 16px; opacity: 0.9; margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+.cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* Trust bar */
+.trust-bar { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+.trust-item { display: flex; align-items: center; gap: 12px; }
+.trust-item i { font-size: 28px; color: var(--primary); }
+.trust-item .trust-text h4 { font-size: 14px; font-weight: 700; }
+.trust-item .trust-text p { font-size: 12px; color: var(--gray-500); }
+
+/* ==================== FOOTER ==================== */
+.footer { background: var(--dark); color: white; padding: 64px 0 24px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+.footer-brand h3 { font-size: 24px; font-weight: 800; margin-bottom: 12px; color: var(--primary); }
+.footer-brand p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 20px; }
+.social-links { display: flex; gap: 12px; }
+.social-links a {
+    width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: white; transition: var(--transition);
+}
+.social-links a:hover { background: var(--primary); }
+.footer-col h4 { font-size: 14px; font-weight: 700; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+.footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,0.6); padding: 4px 0; transition: var(--transition); }
+.footer-col a:hover { color: white; }
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: rgba(255,255,255,0.4);
+}
+
+/* ==================== LIST YOUR SPACE PAGE ==================== */
+.list-space-hero {
+    padding-top: 72px; min-height: 500px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    display: flex; align-items: center; color: white;
+}
+.list-space-hero h1 { font-size: 42px; font-weight: 800; margin-bottom: 16px; }
+.list-space-hero p { font-size: 18px; opacity: 0.9; }
+.benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.benefit-card {
+    background: white; padding: 32px; border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200);
+    text-align: center; transition: var(--transition);
+}
+.benefit-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.benefit-card i { font-size: 36px; color: var(--primary); margin-bottom: 16px; }
+.benefit-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.benefit-card p { font-size: 14px; color: var(--gray-500); line-height: 1.6; }
+
+/* ==================== ABOUT PAGE ==================== */
+.about-hero { padding-top: 72px; background: var(--gray-100); padding-bottom: 60px; }
+.about-hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding-top: 60px; }
+.about-hero h1 { font-size: 42px; font-weight: 800; margin-bottom: 16px; }
+.about-hero p { font-size: 16px; color: var(--gray-700); line-height: 1.8; }
+.about-visual {
+    height: 400px; background: linear-gradient(135deg, var(--primary-light), #d4edda);
+    border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;
+    font-size: 80px; color: var(--primary); opacity: 0.3;
+}
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.team-card { text-align: center; }
+.team-card .team-avatar {
+    width: 120px; height: 120px; border-radius: 50%; background: var(--primary-light);
+    margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;
+    font-size: 36px; color: var(--primary); font-weight: 700;
+}
+.team-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.team-card p { font-size: 13px; color: var(--gray-500); }
+
+/* ==================== CONTACT PAGE ==================== */
+.contact-page { padding-top: 96px; min-height: 100vh; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.contact-info h1 { font-size: 36px; font-weight: 800; margin-bottom: 16px; }
+.contact-info p { color: var(--gray-700); margin-bottom: 32px; line-height: 1.7; }
+.contact-detail { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.contact-detail .icon {
+    width: 48px; height: 48px; border-radius: 50%; background: var(--primary-light);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary); font-size: 18px; flex-shrink: 0;
+}
+.contact-detail h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.contact-detail p { font-size: 14px; color: var(--gray-500); margin-bottom: 0; }
+.contact-form-card { background: white; padding: 32px; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+.contact-form-card h2 { font-size: 22px; font-weight: 700; margin-bottom: 24px; }
+
+/* ==================== SUCCESS MODAL ==================== */
+.modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    display: flex; align-items: center; justify-content: center; z-index: 2000;
+    backdrop-filter: blur(4px);
+}
+.modal {
+    background: white; border-radius: var(--radius-lg); padding: 48px;
+    max-width: 480px; width: 90%; text-align: center; box-shadow: var(--shadow-xl);
+}
+.modal .success-icon {
+    width: 80px; height: 80px; border-radius: 50%; background: #dcfce7;
+    margin: 0 auto 24px; display: flex; align-items: center; justify-content: center;
+    font-size: 36px; color: #16a34a;
+}
+.modal h2 { font-size: 24px; font-weight: 800; margin-bottom: 12px; }
+.modal p { color: var(--gray-500); margin-bottom: 24px; line-height: 1.6; }
+
+/* ==================== MAP PLACEHOLDER ==================== */
+.map-container {
+    height: 300px; border-radius: var(--radius-md); overflow: hidden;
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 8px; color: var(--primary); border: 1px solid var(--gray-200);
+}
+.map-container i { font-size: 48px; opacity: 0.5; }
+.map-container span { font-size: 14px; opacity: 0.7; font-weight: 600; }
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+    .hero h1 { font-size: 36px; }
+    .hero-visual { display: none; }
+    .detail-content { grid-template-columns: 1fr; }
+    .listings-layout { grid-template-columns: 1fr; }
+    .filters-sidebar { position: static; }
+    .payment-container { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-hero .container { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .navbar-links { display: none; }
+    .mobile-menu-btn { display: block; }
+    .hero { min-height: auto; padding-top: 72px; }
+    .hero-content { padding: 40px 0; }
+    .hero h1 { font-size: 28px; }
+    .hero p { font-size: 15px; }
+    .hero-stats { gap: 20px; }
+    .hero-stat-value { font-size: 24px; }
+    .search-bar { flex-direction: column; }
+    .search-field { border-right: none; border-bottom: 1px solid var(--gray-200); padding: 10px 16px; }
+    .search-field:last-of-type { border-bottom: none; }
+    .search-btn { width: 100%; justify-content: center; }
+    .section-header h2 { font-size: 28px; }
+    .steps-grid, .featured-grid, .testimonials-grid, .benefits-grid { grid-template-columns: 1fr; }
+    .listings-grid { grid-template-columns: 1fr; }
+    .detail-gallery { grid-template-columns: 1fr; height: auto; }
+    .detail-gallery .gallery-main { height: 250px; }
+    .detail-gallery .gallery-side { grid-template-columns: 1fr 1fr; }
+    .detail-gallery .gallery-side div { height: 120px; }
+    .cta-section { border-radius: var(--radius-md); margin: 24px 16px; padding: 48px 24px; }
+    .cta-section h2 { font-size: 28px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .trust-bar { flex-direction: column; align-items: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .booking-dates { grid-template-columns: 1fr; }
+    .booking-dates .booking-form-group:first-child input,
+    .booking-dates .booking-form-group:last-child input { border-radius: var(--radius-sm); border-right: 1px solid var(--gray-300); }
+    .amenities-grid { grid-template-columns: 1fr; }
+    .section-padding { padding: 48px 0; }
+}
+
+/* ==================== RTL SUPPORT ==================== */
+[dir="rtl"] .search-field { border-right: none; border-left: 1px solid var(--gray-200); }
+[dir="rtl"] .search-field:last-of-type { border-left: none; }
+[dir="rtl"] .listing-card-img .badge { left: auto; right: 12px; }
+[dir="rtl"] .listing-card-img .wishlist { right: auto; left: 12px; }
+[dir="rtl"] .card-input-group i { right: auto; left: 12px; }
+[dir="rtl"] .navbar-links a.active::after { left: 0; right: 0; }
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-in { animation: fadeInUp 0.5s ease forwards; }
+
+/* Skeleton loading */
+.skeleton { background: linear-gradient(90deg, var(--gray-200) 25%, var(--gray-100) 50%, var(--gray-200) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--radius-sm); }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+// ==================== TRANSLATIONS ====================
+const translations = {
+  en: {
+    nav: { home: 'Home', explore: 'Explore Spaces', howItWorks: 'How It Works', listSpace: 'List Your Space', about: 'About', contact: 'Contact' },
+    hero: {
+      badge: '🇸🇦 #1 B2B Space Platform in Saudi Arabia',
+      title: 'Find Your Perfect Business Space in Riyadh',
+      subtitle: 'Discover premium meeting rooms, office floors, and co-working sections in top companies across Riyadh. Book instantly, pay securely.',
+      search: 'Search spaces...',
+      searchBtn: 'Search',
+      stat1: '500+', stat1Label: 'Spaces Listed',
+      stat2: '120+', stat2Label: 'Companies',
+      stat3: '2,800+', stat3Label: 'Bookings Made',
+    },
+    searchBar: { location: 'Location', locPlaceholder: 'Riyadh district...', type: 'Space Type', typePlaceholder: 'Select type', date: 'Date', datePlaceholder: 'Select date', guests: 'Capacity', guestsPlaceholder: 'People' },
+    categories: { all: 'All Spaces', meeting: 'Meeting Rooms', office: 'Private Offices', floor: 'Full Floors', coworking: 'Co-Working', event: 'Event Halls', training: 'Training Rooms', studio: 'Studios' },
+    filters: {
+      title: 'Filters', spaceType: 'Space Type', priceRange: 'Price Range (SAR/hr)', minPrice: 'Min', maxPrice: 'Max',
+      amenities: 'Amenities', capacity: 'Capacity', district: 'District',
+      room: 'Room', section: 'Section', floor: 'Floor', hall: 'Hall',
+      wifi: 'High-Speed WiFi', av: 'AV Equipment', parking: 'Parking', coffee: 'Coffee & Tea',
+      catering: 'Catering', whiteboard: 'Whiteboard', receptionist: 'Receptionist', prayer: 'Prayer Room',
+      any: 'Any', small: '1-5', medium: '6-15', large: '16-50', xlarge: '50+',
+      olaya: 'Olaya', kafd: 'KAFD', malqa: 'Al Malqa', mohammadiya: 'Al Mohammadiya',
+      rabwa: 'Al Rabwa', sulaimaniya: 'Sulaimaniya', applyFilters: 'Apply Filters', clearAll: 'Clear All'
+    },
+    listing: { perHour: '/hour', perDay: '/day', perMonth: '/month', viewDetails: 'View Details', bookNow: 'Book Now', capacity: 'Capacity', reviews: 'reviews', showAll: 'Show all amenities', showMap: 'Show on Map' },
+    detail: {
+      overview: 'Overview', amenities: 'Amenities', location: 'Location', reviews: 'Reviews', host: 'Hosted by',
+      selectDate: 'Select Date', selectTime: 'Select Time', duration: 'Duration', hours: 'hours',
+      companyName: 'Company Name', companyEmail: 'Company Email', phone: 'Phone Number', notes: 'Additional Notes',
+      subtotal: 'Subtotal', serviceFee: 'Service Fee', vat: 'VAT (15%)', total: 'Total',
+      reserve: 'Reserve & Pay', instantBook: 'Instant booking available'
+    },
+    payment: {
+      title: 'Complete Your Booking', companyInfo: 'Company Information', paymentMethod: 'Payment Method',
+      cardNumber: 'Card Number', expiry: 'Expiry Date', cvv: 'CVV', cardName: 'Name on Card',
+      crNumber: 'CR Number', companyName: 'Company Name', companyEmail: 'Company Email',
+      billingAddress: 'Billing Address', confirm: 'Confirm & Pay', orderSummary: 'Order Summary',
+      secure: 'Your payment is secured with 256-bit SSL encryption',
+      mada: 'mada', visa: 'VISA', mastercard: 'MC', amex: 'AMEX'
+    },
+    howItWorks: {
+      title: 'How Makani Works',
+      subtitle: 'Book premium business spaces in three simple steps',
+      step1Title: 'Search & Discover', step1Desc: 'Browse hundreds of verified business spaces across Riyadh. Filter by type, price, location, and amenities.',
+      step2Title: 'Book & Pay', step2Desc: 'Select your preferred dates and times. Pay securely with your company credit card or mada.',
+      step3Title: 'Show Up & Work', step3Desc: 'Arrive at your booked space ready to work. Everything is prepared for your team.'
+    },
+    cta: { title: 'Ready to Find Your Space?', subtitle: 'Join 120+ companies already using Makani to monetize their unused spaces or find the perfect workspace.', explore: 'Explore Spaces', listSpace: 'List Your Space' },
+    trust: { verified: 'Verified Spaces', verifiedDesc: 'All spaces inspected', secure: 'Secure Payments', secureDesc: 'mada & credit cards', support: '24/7 Support', supportDesc: 'Always here for you', corporate: 'Corporate Ready', corporateDesc: 'Invoice & VAT' },
+    listSpacePage: {
+      title: 'Turn Your Empty Space Into Revenue',
+      subtitle: 'List your unused meeting rooms, offices, or floors on Makani and start earning.',
+      benefit1Title: 'Extra Revenue', benefit1Desc: 'Monetize your unused office spaces and meeting rooms with zero upfront costs.',
+      benefit2Title: 'Full Control', benefit2Desc: 'Set your own prices, availability, and house rules. Accept or decline bookings.',
+      benefit3Title: 'Verified Tenants', benefit3Desc: 'All companies are verified with CR numbers. Professional tenants only.',
+      benefit4Title: 'Secure Payments', benefit4Desc: 'Get paid directly to your bank account. Automated invoicing with VAT.',
+      benefit5Title: 'Analytics Dashboard', benefit5Desc: 'Track bookings, revenue, and occupancy rates in real-time.',
+      benefit6Title: 'Support Team', benefit6Desc: 'Dedicated account manager to help you maximize your listings.',
+      getStarted: 'Get Started - It\'s Free', learnMore: 'Learn More'
+    },
+    about: {
+      title: 'Transforming How Businesses Find Space in Saudi Arabia',
+      subtitle: 'Makani connects companies with unused space to businesses that need it. Born in Riyadh, built for the Kingdom\'s Vision 2030.',
+      mission: 'Our Mission', missionText: 'We believe every square meter of office space should be productive. Makani creates a marketplace where companies can monetize unused spaces while others find flexible, professional environments without long-term commitments.',
+      vision: 'Our Vision', visionText: 'To become the leading B2B space marketplace in the GCC, supporting Saudi Arabia\'s economic diversification and the growing startup ecosystem.',
+    },
+    contact: {
+      title: 'Get in Touch', subtitle: 'Have questions? We\'d love to hear from you.',
+      address: 'King Fahd Road, Olaya District, Riyadh 12211', phone: '+966 11 XXX XXXX', email: 'hello@makani.sa',
+      formTitle: 'Send us a message', name: 'Your Name', emailField: 'Email Address', subject: 'Subject', message: 'Your Message', send: 'Send Message',
+      officeHours: 'Office Hours', officeHoursText: 'Sun - Thu: 9:00 AM - 6:00 PM'
+    },
+    footer: {
+      desc: 'The premier B2B space rental marketplace in Saudi Arabia. Find or list business spaces across Riyadh.',
+      company: 'Company', platform: 'Platform', support: 'Support',
+      aboutUs: 'About Us', careers: 'Careers', press: 'Press', blog: 'Blog',
+      searchSpaces: 'Search Spaces', listYourSpace: 'List Your Space', pricing: 'Pricing', enterprise: 'Enterprise',
+      helpCenter: 'Help Center', contactUs: 'Contact Us', terms: 'Terms', privacy: 'Privacy',
+      copyright: '© 2025 Makani. All rights reserved. Made with ♥ in Riyadh'
+    },
+    success: { title: 'Booking Confirmed!', message: 'Your space has been booked successfully. A confirmation email has been sent to your company email.', bookingRef: 'Booking Reference', close: 'Back to Home' }
+  },
+  ar: {
+    nav: { home: 'الرئيسية', explore: 'استكشف المساحات', howItWorks: 'كيف يعمل', listSpace: 'أدرج مساحتك', about: 'عن مكاني', contact: 'تواصل معنا' },
+    hero: {
+      badge: '🇸🇦 المنصة الأولى لتأجير المساحات في السعودية',
+      title: 'اعثر على مساحة العمل المثالية في الرياض',
+      subtitle: 'اكتشف قاعات الاجتماعات والمكاتب وأقسام العمل المشترك في أفضل الشركات. احجز فوراً وادفع بأمان.',
+      search: 'ابحث عن مساحات...',
+      searchBtn: 'بحث',
+      stat1: '+٥٠٠', stat1Label: 'مساحة مُدرجة',
+      stat2: '+١٢٠', stat2Label: 'شركة',
+      stat3: '+٢,٨٠٠', stat3Label: 'حجز مكتمل',
+    },
+    searchBar: { location: 'الموقع', locPlaceholder: 'حي في الرياض...', type: 'نوع المساحة', typePlaceholder: 'اختر النوع', date: 'التاريخ', datePlaceholder: 'اختر التاريخ', guests: 'السعة', guestsPlaceholder: 'أشخاص' },
+    categories: { all: 'جميع المساحات', meeting: 'قاعات اجتماعات', office: 'مكاتب خاصة', floor: 'طوابق كاملة', coworking: 'عمل مشترك', event: 'قاعات فعاليات', training: 'قاعات تدريب', studio: 'استوديوهات' },
+    filters: {
+      title: 'الفلاتر', spaceType: 'نوع المساحة', priceRange: 'نطاق السعر (ريال/ساعة)', minPrice: 'الأقل', maxPrice: 'الأعلى',
+      amenities: 'المرافق', capacity: 'السعة', district: 'الحي',
+      room: 'غرفة', section: 'قسم', floor: 'طابق', hall: 'قاعة',
+      wifi: 'واي فاي سريع', av: 'معدات عرض', parking: 'مواقف', coffee: 'قهوة وشاي',
+      catering: 'ضيافة', whiteboard: 'سبورة', receptionist: 'استقبال', prayer: 'مصلى',
+      any: 'الكل', small: '١-٥', medium: '٦-١٥', large: '١٦-٥٠', xlarge: '+٥٠',
+      olaya: 'العليا', kafd: 'كافد', malqa: 'الملقا', mohammadiya: 'المحمدية',
+      rabwa: 'الربوة', sulaimaniya: 'السليمانية', applyFilters: 'تطبيق', clearAll: 'مسح الكل'
+    },
+    listing: { perHour: '/ساعة', perDay: '/يوم', perMonth: '/شهر', viewDetails: 'عرض التفاصيل', bookNow: 'احجز الآن', capacity: 'السعة', reviews: 'تقييم', showAll: 'عرض جميع المرافق', showMap: 'عرض على الخريطة' },
+    detail: {
+      overview: 'نظرة عامة', amenities: 'المرافق', location: 'الموقع', reviews: 'التقييمات', host: 'مقدم من',
+      selectDate: 'اختر التاريخ', selectTime: 'اختر الوقت', duration: 'المدة', hours: 'ساعات',
+      companyName: 'اسم الشركة', companyEmail: 'البريد الإلكتروني', phone: 'رقم الهاتف', notes: 'ملاحظات إضافية',
+      subtotal: 'المجموع الفرعي', serviceFee: 'رسوم الخدمة', vat: 'ضريبة القيمة المضافة (١٥٪)', total: 'الإجمالي',
+      reserve: 'احجز وادفع', instantBook: 'الحجز الفوري متاح'
+    },
+    payment: {
+      title: 'أكمل حجزك', companyInfo: 'بيانات الشركة', paymentMethod: 'طريقة الدفع',
+      cardNumber: 'رقم البطاقة', expiry: 'تاريخ الانتهاء', cvv: 'CVV', cardName: 'الاسم على البطاقة',
+      crNumber: 'رقم السجل التجاري', companyName: 'اسم الشركة', companyEmail: 'البريد الإلكتروني',
+      billingAddress: 'عنوان الفاتورة', confirm: 'تأكيد ودفع', orderSummary: 'ملخص الطلب',
+      secure: 'دفعتك محمية بتشفير SSL ٢٥٦ بت',
+      mada: 'مدى', visa: 'VISA', mastercard: 'MC', amex: 'AMEX'
+    },
+    howItWorks: {
+      title: 'كيف يعمل مكاني',
+      subtitle: 'احجز مساحات عمل متميزة في ثلاث خطوات بسيطة',
+      step1Title: 'ابحث واكتشف', step1Desc: 'تصفح مئات المساحات المعتمدة في الرياض. فلتر حسب النوع والسعر والموقع والمرافق.',
+      step2Title: 'احجز وادفع', step2Desc: 'اختر التواريخ والأوقات المفضلة. ادفع بأمان ببطاقة الشركة أو مدى.',
+      step3Title: 'حضر واعمل', step3Desc: 'اذهب إلى مساحتك المحجوزة وابدأ العمل. كل شيء جاهز لفريقك.'
+    },
+    cta: { title: 'مستعد لإيجاد مساحتك؟', subtitle: 'انضم إلى أكثر من ١٢٠ شركة تستخدم مكاني بالفعل.', explore: 'استكشف المساحات', listSpace: 'أدرج مساحتك' },
+    trust: { verified: 'مساحات موثقة', verifiedDesc: 'جميع المساحات مفحوصة', secure: 'دفع آمن', secureDesc: 'مدى وبطاقات ائتمان', support: 'دعم ٢٤/٧', supportDesc: 'دائماً هنا لمساعدتك', corporate: 'جاهز للشركات', corporateDesc: 'فواتير وضريبة' },
+    listSpacePage: {
+      title: 'حوّل مساحتك الفارغة إلى إيرادات',
+      subtitle: 'أدرج قاعات الاجتماعات أو المكاتب غير المستخدمة في مكاني وابدأ بالربح.',
+      benefit1Title: 'إيرادات إضافية', benefit1Desc: 'حقق دخلاً من مساحاتك غير المستخدمة بدون تكاليف مسبقة.',
+      benefit2Title: 'تحكم كامل', benefit2Desc: 'حدد أسعارك ومواعيد التوفر وقواعدك. اقبل أو ارفض الحجوزات.',
+      benefit3Title: 'مستأجرون موثقون', benefit3Desc: 'جميع الشركات موثقة بسجل تجاري. مستأجرون محترفون فقط.',
+      benefit4Title: 'دفع آمن', benefit4Desc: 'استلم أموالك مباشرة في حسابك البنكي. فوترة آلية مع الضريبة.',
+      benefit5Title: 'لوحة تحليلات', benefit5Desc: 'تتبع الحجوزات والإيرادات ومعدلات الإشغال.',
+      benefit6Title: 'فريق دعم', benefit6Desc: 'مدير حساب مخصص لمساعدتك في تحقيق أقصى استفادة.',
+      getStarted: 'ابدأ الآن - مجاناً', learnMore: 'اعرف المزيد'
+    },
+    about: {
+      title: 'نُغيّر طريقة إيجاد المساحات التجارية في السعودية',
+      subtitle: 'مكاني يربط الشركات التي لديها مساحات فارغة بمن يحتاجها. وُلد في الرياض، مبني لرؤية المملكة ٢٠٣٠.',
+      mission: 'مهمتنا', missionText: 'نؤمن بأن كل متر مربع من المساحة المكتبية يجب أن يكون منتجاً. مكاني ينشئ سوقاً حيث تستثمر الشركات مساحاتها غير المستخدمة.',
+      vision: 'رؤيتنا', visionText: 'أن نصبح السوق الرائد لمساحات الأعمال في دول الخليج، دعماً للتنويع الاقتصادي ونمو بيئة ريادة الأعمال.',
+    },
+    contact: {
+      title: 'تواصل معنا', subtitle: 'لديك أسئلة؟ يسعدنا سماعها.',
+      address: 'طريق الملك فهد، حي العليا، الرياض ١٢٢١١', phone: '+966 11 XXX XXXX', email: 'hello@makani.sa',
+      formTitle: 'أرسل لنا رسالة', name: 'الاسم', emailField: 'البريد الإلكتروني', subject: 'الموضوع', message: 'رسالتك', send: 'إرسال',
+      officeHours: 'ساعات العمل', officeHoursText: 'الأحد - الخميس: ٩:٠٠ ص - ٦:٠٠ م'
+    },
+    footer: {
+      desc: 'السوق الأول لتأجير مساحات الأعمال في السعودية. ابحث أو أدرج مساحات في الرياض.',
+      company: 'الشركة', platform: 'المنصة', support: 'الدعم',
+      aboutUs: 'عن مكاني', careers: 'الوظائف', press: 'الصحافة', blog: 'المدونة',
+      searchSpaces: 'ابحث عن مساحات', listYourSpace: 'أدرج مساحتك', pricing: 'الأسعار', enterprise: 'المؤسسات',
+      helpCenter: 'مركز المساعدة', contactUs: 'تواصل معنا', terms: 'الشروط', privacy: 'الخصوصية',
+      copyright: '© ٢٠٢٥ مكاني. جميع الحقوق محفوظة. صُنع بحب في الرياض ♥'
+    },
+    success: { title: 'تم تأكيد الحجز!', message: 'تم حجز مساحتك بنجاح. تم إرسال تأكيد إلى بريد شركتك.', bookingRef: 'رقم الحجز', close: 'العودة للرئيسية' }
+  }
+};
+
+// ==================== LISTINGS DATA ====================
+const listings = [
+  {
+    id: 1,
+    type: 'meeting',
+    title: { en: 'Executive Boardroom - KAFD Tower', ar: 'قاعة اجتماعات تنفيذية - برج كافد' },
+    company: { en: 'Al Rajhi Capital', ar: 'الراجحي المالية' },
+    district: { en: 'KAFD, Riyadh', ar: 'كافد، الرياض' },
+    description: {
+      en: 'Premium executive boardroom on the 35th floor of KAFD Tower with panoramic views of Riyadh skyline. Fully equipped with the latest AV technology, video conferencing system, and luxury furnishings. Perfect for board meetings, client presentations, and high-level negotiations.',
+      ar: 'قاعة اجتماعات تنفيذية فاخرة في الطابق ٣٥ من برج كافد مع إطلالات بانورامية على أفق الرياض. مجهزة بالكامل بأحدث تقنيات العرض ونظام مؤتمرات فيديو وأثاث فاخر.'
+    },
+    price: 450,
+    priceUnit: 'hour',
+    capacity: 18,
+    rating: 4.9,
+    reviewCount: 47,
+    amenities: ['wifi', 'av', 'parking', 'coffee', 'whiteboard', 'receptionist', 'prayer'],
+    icon: 'fa-building',
+    featured: true
+  },
+  {
+    id: 2,
+    type: 'coworking',
+    title: { en: 'Open Co-Working Hub - Olaya', ar: 'مساحة عمل مشتركة - العليا' },
+    company: { en: 'STC Headquarters', ar: 'مقر الاتصالات السعودية' },
+    district: { en: 'Olaya, Riyadh', ar: 'العليا، الرياض' },
+    description: {
+      en: 'Modern co-working space in the heart of Olaya business district. Bright, open-plan workspace with hot desks, dedicated areas, and breakout zones. Ideal for startups and freelancers looking for a professional environment.',
+      ar: 'مساحة عمل مشتركة حديثة في قلب حي العليا التجاري. مساحة عمل مفتوحة ومشرقة مع مكاتب مشتركة ومناطق مخصصة.'
+    },
+    price: 75,
+    priceUnit: 'hour',
+    capacity: 30,
+    rating: 4.7,
+    reviewCount: 92,
+    amenities: ['wifi', 'coffee', 'parking', 'prayer', 'receptionist'],
+    icon: 'fa-laptop-house',
+    featured: true
+  },
+  {
+    id: 3,
+    type: 'floor',
+    title: { en: 'Full Office Floor - Business Gate', ar: 'طابق مكتبي كامل - بوابة الأعمال' },
+    company: { en: 'ACWA Power', ar: 'أكوا باور' },
+    district: { en: 'Al Mohammadiya, Riyadh', ar: 'المحمدية، الرياض' },
+    description: {
+      en: 'Complete office floor available for medium to long-term rental. 1,200 sqm of premium office space with existing furniture and infrastructure. Includes 8 private offices, open workspace for 40, and 2 meeting rooms.',
+      ar: 'طابق مكتبي كامل متاح للإيجار المتوسط والطويل الأمد. ١,٢٠٠ متر مربع من المساحة المكتبية الفاخرة مع أثاث وبنية تحتية قائمة.'
+    },
+    price: 25000,
+    priceUnit: 'month',
+    capacity: 50,
+    rating: 4.8,
+    reviewCount: 15,
+    amenities: ['wifi', 'av', 'parking', 'coffee', 'catering', 'whiteboard', 'receptionist', 'prayer'],
+    icon: 'fa-building-user',
+    featured: true
+  },
+  {
+    id: 4,
+    type: 'meeting',
+    title: { en: 'Smart Meeting Room - Digital City', ar: 'قاعة اجتماعات ذكية - المدينة الرقمية' },
+    company: { en: 'Elm Company', ar: 'شركة علم' },
+    district: { en: 'Al Malqa, Riyadh', ar: 'الملقا، الرياض' },
+    description: {
+      en: 'Technology-forward meeting room with smart glass, interactive displays, and seamless video conferencing. Located in Riyadh\'s Digital City tech hub.',
+      ar: 'قاعة اجتماعات تقنية متقدمة مع زجاج ذكي وشاشات تفاعلية ومؤتمرات فيديو. في مدينة الرياض الرقمية.'
+    },
+    price: 350,
+    priceUnit: 'hour',
+    capacity: 12,
+    rating: 4.9,
+    reviewCount: 63,
+    amenities: ['wifi', 'av', 'parking', 'coffee', 'whiteboard'],
+    icon: 'fa-tv',
+    featured: false
+  },
+  {
+    id: 5,
+    type: 'event',
+    title: { en: 'Grand Event Hall - Riyadh Front', ar: 'قاعة فعاليات كبرى - واجهة الرياض' },
+    company: { en: 'Riyadh Front Complex', ar: 'مجمع واجهة الرياض' },
+    district: { en: 'Al Rabwa, Riyadh', ar: 'الربوة، الرياض' },
+    description: {
+      en: 'Stunning 500-person event hall perfect for conferences, product launches, and corporate gatherings. Full stage setup with professional sound and lighting.',
+      ar: 'قاعة فعاليات مذهلة تتسع لـ ٥٠٠ شخص مثالية للمؤتمرات وإطلاق المنتجات والتجمعات المؤسسية.'
+    },
+    price: 5000,
+    priceUnit: 'day',
+    capacity: 500,
+    rating: 4.6,
+    reviewCount: 28,
+    amenities: ['wifi', 'av', 'parking', 'catering', 'receptionist', 'prayer'],
+    icon: 'fa-users',
+    featured: false
+  },
+  {
+    id: 6,
+    type: 'office',
+    title: { en: 'Private Office Suite - Kingdom Tower', ar: 'جناح مكتبي خاص - برج المملكة' },
+    company: { en: 'Kingdom Holding', ar: 'المملكة القابضة' },
+    district: { en: 'Olaya, Riyadh', ar: 'العليا، الرياض' },
+    description: {
+      en: 'Prestigious private office suite in the iconic Kingdom Tower. Includes a private reception area, executive desk, meeting corner, and city views.',
+      ar: 'جناح مكتبي فاخر في برج المملكة الشهير. يشمل منطقة استقبال خاصة ومكتب تنفيذي وركن اجتماعات وإطلالات على المدينة.'
+    },
+    price: 800,
+    priceUnit: 'day',
+    capacity: 6,
+    rating: 4.9,
+    reviewCount: 34,
+    amenities: ['wifi', 'av', 'parking', 'coffee', 'receptionist', 'prayer'],
+    icon: 'fa-crown',
+    featured: true
+  },
+  {
+    id: 7,
+    type: 'training',
+    title: { en: 'Training Center - Sulaimaniya', ar: 'مركز تدريب - السليمانية' },
+    company: { en: 'SABIC Academy', ar: 'أكاديمية سابك' },
+    district: { en: 'Sulaimaniya, Riyadh', ar: 'السليمانية، الرياض' },
+    description: {
+      en: 'Professional training facility with classroom-style seating, individual workstations, and breakout rooms. Includes instructor podium and recording equipment.',
+      ar: 'مرفق تدريب احترافي بمقاعد فصلية ومحطات عمل فردية وغرف استراحة. يشمل منصة المدرب ومعدات التسجيل.'
+    },
+    price: 200,
+    priceUnit: 'hour',
+    capacity: 40,
+    rating: 4.7,
+    reviewCount: 55,
+    amenities: ['wifi', 'av', 'parking', 'coffee', 'whiteboard', 'catering', 'prayer'],
+    icon: 'fa-chalkboard-teacher',
+    featured: false
+  },
+  {
+    id: 8,
+    type: 'coworking',
+    title: { en: 'Startup Desk Space - Garage', ar: 'مساحة مكتبية للشركات الناشئة' },
+    company: { en: 'The Garage Co-Working', ar: 'ذا جراج للعمل المشترك' },
+    district: { en: 'KAFD, Riyadh', ar: 'كافد، الرياض' },
+    description: {
+      en: 'Vibrant co-working space designed for startups and entrepreneurs. Flexible hot desks, private phone booths, and networking events included.',
+      ar: 'مساحة عمل مشتركة نابضة بالحياة مصممة للشركات الناشئة ورواد الأعمال. مكاتب مرنة وغرف هاتف خاصة وفعاليات تواصل.'
+    },
+    price: 50,
+    priceUnit: 'hour',
+    capacity: 20,
+    rating: 4.8,
+    reviewCount: 120,
+    amenities: ['wifi', 'coffee', 'parking', 'prayer'],
+    icon: 'fa-rocket',
+    featured: false
+  },
+  {
+    id: 9,
+    type: 'meeting',
+    title: { en: 'Glass Meeting Pod - Panorama Mall Tower', ar: 'غرفة اجتماعات زجاجية - برج بانوراما' },
+    company: { en: 'Riyad Bank', ar: 'بنك الرياض' },
+    district: { en: 'Al Rabwa, Riyadh', ar: 'الربوة، الرياض' },
+    description: {
+      en: 'Modern glass meeting pod with complete privacy and noise isolation. Ideal for quick client meetings and video calls. Beautiful views of King Fahd Road.',
+      ar: 'غرفة اجتماعات زجاجية حديثة مع خصوصية كاملة وعزل صوتي. مثالية لاجتماعات العملاء السريعة ومكالمات الفيديو.'
+    },
+    price: 150,
+    priceUnit: 'hour',
+    capacity: 6,
+    rating: 4.5,
+    reviewCount: 38,
+    amenities: ['wifi', 'av', 'coffee'],
+    icon: 'fa-glass-martini-alt',
+    featured: false
+  },
+  {
+    id: 10,
+    type: 'studio',
+    title: { en: 'Content Studio - MBC Group', ar: 'استوديو محتوى - مجموعة MBC' },
+    company: { en: 'MBC Group', ar: 'مجموعة إم بي سي' },
+    district: { en: 'Al Malqa, Riyadh', ar: 'الملقا، الرياض' },
+    description: {
+      en: 'Professional podcast and content creation studio with soundproofing, professional lighting, and streaming equipment. Perfect for corporate media production.',
+      ar: 'استوديو بودكاست وإنشاء محتوى احترافي مع عزل صوتي وإضاءة احترافية ومعدات بث. مثالي للإنتاج الإعلامي المؤسسي.'
+    },
+    price: 500,
+    priceUnit: 'hour',
+    capacity: 8,
+    rating: 4.9,
+    reviewCount: 22,
+    amenities: ['wifi', 'av', 'parking', 'coffee'],
+    icon: 'fa-microphone',
+    featured: false
+  },
+  {
+    id: 11,
+    type: 'office',
+    title: { en: 'Corner Office - Al Faisaliah Tower', ar: 'مكتب زاوية - برج الفيصلية' },
+    company: { en: 'Al Faisaliah Group', ar: 'مجموعة الفيصلية' },
+    district: { en: 'Olaya, Riyadh', ar: 'العليا، الرياض' },
+    description: {
+      en: 'Luxurious corner office with floor-to-ceiling windows in the iconic Al Faisaliah Tower. Fully furnished with premium amenities and stunning 180-degree views.',
+      ar: 'مكتب زاوية فاخر مع نوافذ من الأرض إلى السقف في برج الفيصلية الشهير. مفروش بالكامل مع مرافق متميزة وإطلالات ١٨٠ درجة.'
+    },
+    price: 1200,
+    priceUnit: 'day',
+    capacity: 4,
+    rating: 5.0,
+    reviewCount: 19,
+    amenities: ['wifi', 'av', 'parking', 'coffee', 'receptionist', 'prayer'],
+    icon: 'fa-gem',
+    featured: true
+  },
+  {
+    id: 12,
+    type: 'floor',
+    title: { en: 'Tech Floor - Digital City Complex', ar: 'طابق تقني - مجمع المدينة الرقمية' },
+    company: { en: 'Saudi Telecom', ar: 'الاتصالات السعودية' },
+    district: { en: 'Al Malqa, Riyadh', ar: 'الملقا، الرياض' },
+    description: {
+      en: 'Purpose-built tech floor with server room access, high-speed fiber, and pre-wired workstations. Designed for tech companies needing immediate infrastructure.',
+      ar: 'طابق تقني مخصص مع وصول لغرفة الخوادم وألياف ضوئية عالية السرعة ومحطات عمل مُعدة مسبقاً. مصمم للشركات التقنية.'
+    },
+    price: 35000,
+    priceUnit: 'month',
+    capacity: 60,
+    rating: 4.8,
+    reviewCount: 8,
+    amenities: ['wifi', 'av', 'parking', 'coffee', 'catering', 'whiteboard', 'receptionist', 'prayer'],
+    icon: 'fa-server',
+    featured: false
+  }
+];
+
+// ==================== TESTIMONIALS ====================
+const testimonials = [
+  {
+    name: { en: 'Ahmed Al-Saud', ar: 'أحمد آل سعود' },
+    role: { en: 'CEO, TechVenture SA', ar: 'الرئيس التنفيذي، تك فنتشر' },
+    text: {
+      en: 'Makani saved us from signing a 2-year lease. We found a perfect floor in KAFD for our growing team of 30. The booking process was seamless.',
+      ar: 'مكاني أنقذنا من توقيع عقد إيجار لمدة سنتين. وجدنا طابقاً مثالياً في كافد لفريقنا المتنامي. عملية الحجز كانت سلسة.'
+    },
+    initials: 'AS',
+    rating: 5
+  },
+  {
+    name: { en: 'Sara Al-Rashid', ar: 'سارة الراشد' },
+    role: { en: 'COO, Nana Express', ar: 'مديرة العمليات، نعناع إكسبريس' },
+    text: {
+      en: 'We use Makani weekly for board meetings. The quality of spaces and the instant booking feature make it our go-to platform for professional meetings.',
+      ar: 'نستخدم مكاني أسبوعياً لاجتماعات مجلس الإدارة. جودة المساحات وميزة الحجز الفوري تجعله منصتنا المفضلة.'
+    },
+    initials: 'SR',
+    rating: 5
+  },
+  {
+    name: { en: 'Khalid Al-Otaibi', ar: 'خالد العتيبي' },
+    role: { en: 'Founder, CloudSoft', ar: 'مؤسس، كلاود سوفت' },
+    text: {
+      en: 'As a startup founder, Makani gives us the flexibility to scale our workspace as we grow. We started with 3 desks and now rent an entire section.',
+      ar: 'كمؤسس شركة ناشئة، مكاني يمنحنا المرونة لتوسيع مساحة عملنا مع نمونا. بدأنا بـ ٣ مكاتب والآن نستأجر قسماً كاملاً.'
+    },
+    initials: 'KO',
+    rating: 5
+  }
+];
+
+// ==================== TEAM DATA ====================
+const teamMembers = [
+  { name: { en: 'Faisal Al-Harbi', ar: 'فيصل الحربي' }, role: { en: 'CEO & Co-Founder', ar: 'الرئيس التنفيذي والمؤسس المشارك' }, initials: 'FH' },
+  { name: { en: 'Noura Al-Dosari', ar: 'نورة الدوسري' }, role: { en: 'CTO & Co-Founder', ar: 'المدير التقني والمؤسس المشارك' }, initials: 'ND' },
+  { name: { en: 'Omar Al-Zahrani', ar: 'عمر الزهراني' }, role: { en: 'Head of Operations', ar: 'رئيس العمليات' }, initials: 'OZ' },
+  { name: { en: 'Lama Al-Shehri', ar: 'لمى الشهري' }, role: { en: 'Head of Growth', ar: 'رئيسة النمو' }, initials: 'LS' }
+];
+
+// ==================== AMENITY ICONS ====================
+const amenityIcons = {
+  wifi: 'fa-wifi',
+  av: 'fa-tv',
+  parking: 'fa-car',
+  coffee: 'fa-mug-hot',
+  catering: 'fa-utensils',
+  whiteboard: 'fa-chalkboard',
+  receptionist: 'fa-concierge-bell',
+  prayer: 'fa-mosque'
+};
+
+// ==================== SHARED CONTEXT ====================
+const LangContext = React.createContext();
+const useLang = () => React.useContext(LangContext);
+const t = (lang, obj) => (typeof obj === 'object' && obj !== null && (obj.en || obj.ar)) ? (obj[lang] || obj.en) : obj;
+
+// ==================== NAVBAR ====================
+function Navbar({ currentPage, setPage }) {
+  const { lang, setLang } = useLang();
+  const tr = translations[lang].nav;
+  const [scrolled, setScrolled] = React.useState(false);
+  const [menuOpen, setMenuOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', handler);
+    return () => window.removeEventListener('scroll', handler);
+  }, []);
+
+  const navLinks = [
+    { key: 'home', label: tr.home },
+    { key: 'explore', label: tr.explore },
+    { key: 'howItWorks', label: tr.howItWorks },
+    { key: 'listSpace', label: tr.listSpace },
+    { key: 'about', label: tr.about },
+    { key: 'contact', label: tr.contact },
+  ];
+
+  const toggleLang = () => {
+    const newLang = lang === 'en' ? 'ar' : 'en';
+    setLang(newLang);
+    document.documentElement.dir = newLang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = newLang;
+    document.body.dir = newLang === 'ar' ? 'rtl' : 'ltr';
+  };
+
+  return (
+    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+      <div className="navbar-inner">
+        <a className="navbar-logo" onClick={() => { setPage('home'); setMenuOpen(false); }} style={{cursor:'pointer'}}>
+          <div className="logo-icon"><i className="fas fa-building"></i></div>
+          <span>{lang === 'ar' ? 'مكاني' : 'Makani'}</span>
+        </a>
+
+        <div className="navbar-links">
+          {navLinks.map(link => (
+            <a key={link.key} className={currentPage === link.key ? 'active' : ''} onClick={() => { setPage(link.key); window.scrollTo(0,0); }} style={{cursor:'pointer'}}>
+              {link.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="navbar-actions">
+          <button className="lang-toggle" onClick={toggleLang}>
+            <i className="fas fa-globe"></i>
+            {lang === 'en' ? 'العربية' : 'English'}
+          </button>
+          <button className="btn btn-primary btn-sm" onClick={() => { setPage('listSpace'); window.scrollTo(0,0); }}>
+            {tr.listSpace}
+          </button>
+          <button className="mobile-menu-btn" onClick={() => setMenuOpen(!menuOpen)}>
+            <i className={`fas ${menuOpen ? 'fa-times' : 'fa-bars'}`}></i>
+          </button>
+        </div>
+      </div>
+
+      <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
+        {navLinks.map(link => (
+          <a key={link.key} className={currentPage === link.key ? 'active' : ''} onClick={() => { setPage(link.key); setMenuOpen(false); window.scrollTo(0,0); }} style={{cursor:'pointer'}}>
+            {link.label}
+          </a>
+        ))}
+        <div style={{padding: '16px', borderTop: '1px solid #e5e5e5', marginTop: '8px'}}>
+          <button className="btn btn-primary" style={{width: '100%'}} onClick={() => { setPage('listSpace'); setMenuOpen(false); window.scrollTo(0,0); }}>
+            {tr.listSpace}
+          </button>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+// ==================== SEARCH BAR ====================
+function SearchBar({ onSearch, compact }) {
+  const { lang } = useLang();
+  const tr = translations[lang].searchBar;
+  const trBtn = translations[lang].hero;
+  const [location, setLocation] = React.useState('');
+  const [spaceType, setSpaceType] = React.useState('');
+  const [date, setDate] = React.useState('');
+  const [guests, setGuests] = React.useState('');
+
+  return (
+    <div className="search-bar" style={compact ? {maxWidth: '100%'} : {}}>
+      <div className="search-field">
+        <label>{tr.location}</label>
+        <input type="text" placeholder={tr.locPlaceholder} value={location} onChange={e => setLocation(e.target.value)} />
+      </div>
+      <div className="search-field">
+        <label>{tr.type}</label>
+        <select value={spaceType} onChange={e => setSpaceType(e.target.value)}>
+          <option value="">{tr.typePlaceholder}</option>
+          <option value="meeting">{translations[lang].categories.meeting}</option>
+          <option value="office">{translations[lang].categories.office}</option>
+          <option value="floor">{translations[lang].categories.floor}</option>
+          <option value="coworking">{translations[lang].categories.coworking}</option>
+          <option value="event">{translations[lang].categories.event}</option>
+          <option value="training">{translations[lang].categories.training}</option>
+          <option value="studio">{translations[lang].categories.studio}</option>
+        </select>
+      </div>
+      <div className="search-field">
+        <label>{tr.date}</label>
+        <input type="date" value={date} onChange={e => setDate(e.target.value)} />
+      </div>
+      <div className="search-field">
+        <label>{tr.guests}</label>
+        <input type="number" placeholder={tr.guestsPlaceholder} min="1" value={guests} onChange={e => setGuests(e.target.value)} />
+      </div>
+      <button className="search-btn" onClick={() => onSearch && onSearch({ location, spaceType, date, guests })}>
+        <i className="fas fa-search"></i>
+        {trBtn.searchBtn}
+      </button>
+    </div>
+  );
+}
+
+// ==================== LISTING CARD ====================
+function ListingCard({ listing, onClick }) {
+  const { lang } = useLang();
+  const tr = translations[lang].listing;
+  const [liked, setLiked] = React.useState(false);
+
+  const formatPrice = (price) => {
+    return price.toLocaleString() + ' ' + (lang === 'ar' ? 'ر.س' : 'SAR');
+  };
+
+  const priceLabels = { hour: tr.perHour, day: tr.perDay, month: tr.perMonth };
+
+  const amenityLabels = translations[lang].filters;
+
+  return (
+    <div className="listing-card" onClick={() => onClick && onClick(listing)}>
+      <div className="listing-card-img">
+        <div className="img-placeholder"><i className={`fas ${listing.icon}`}></i></div>
+        {listing.featured && <div className="badge" style={{color: '#F5A623', fontWeight: 700}}>
+          <i className="fas fa-star" style={{marginRight: 4}}></i>
+          {lang === 'ar' ? 'مميز' : 'Featured'}
+        </div>}
+        <button className={`wishlist ${liked ? 'liked' : ''}`} onClick={e => { e.stopPropagation(); setLiked(!liked); }}>
+          <i className={`${liked ? 'fas' : 'far'} fa-heart`}></i>
+        </button>
+      </div>
+      <div className="listing-card-body">
+        <div className="location"><i className="fas fa-map-marker-alt"></i> {t(lang, listing.district)}</div>
+        <h3>{t(lang, listing.title)}</h3>
+        <div className="rating">
+          <i className="fas fa-star"></i>
+          <strong>{listing.rating}</strong>
+          <span style={{color: '#888'}}>({listing.reviewCount} {tr.reviews})</span>
+        </div>
+        <div className="amenities">
+          {listing.amenities.slice(0, 4).map(a => (
+            <span key={a}><i className={`fas ${amenityIcons[a]}`}></i> {amenityLabels[a]}</span>
+          ))}
+        </div>
+        <div className="price">
+          {formatPrice(listing.price)} <span>{priceLabels[listing.priceUnit]}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ==================== CATEGORIES BAR ====================
+function CategoriesBar({ activeCategory, setCategory }) {
+  const { lang } = useLang();
+  const tr = translations[lang].categories;
+  const cats = [
+    { key: 'all', icon: 'fa-th-large', label: tr.all },
+    { key: 'meeting', icon: 'fa-door-open', label: tr.meeting },
+    { key: 'office', icon: 'fa-briefcase', label: tr.office },
+    { key: 'floor', icon: 'fa-building', label: tr.floor },
+    { key: 'coworking', icon: 'fa-laptop-house', label: tr.coworking },
+    { key: 'event', icon: 'fa-calendar-alt', label: tr.event },
+    { key: 'training', icon: 'fa-chalkboard-teacher', label: tr.training },
+    { key: 'studio', icon: 'fa-microphone', label: tr.studio },
+  ];
+
+  return (
+    <div className="categories-bar">
+      {cats.map(c => (
+        <div key={c.key} className={`category-item ${activeCategory === c.key ? 'active' : ''}`} onClick={() => setCategory(c.key)}>
+          <i className={`fas ${c.icon}`}></i>
+          <span>{c.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ==================== FILTERS SIDEBAR ====================
+function FiltersSidebar({ filters, setFilters }) {
+  const { lang } = useLang();
+  const tr = translations[lang].filters;
+
+  const toggleAmenity = (amenity) => {
+    const current = filters.amenities || [];
+    setFilters({
+      ...filters,
+      amenities: current.includes(amenity) ? current.filter(a => a !== amenity) : [...current, amenity]
+    });
+  };
+
+  return (
+    <div className="filters-sidebar">
+      <h3 style={{fontSize: 18, fontWeight: 700, marginBottom: 24}}>{tr.title}</h3>
+
+      <div className="filter-group">
+        <h4>{tr.spaceType}</h4>
+        <div className="filter-chips">
+          {['room', 'section', 'floor', 'hall'].map(type => (
+            <button key={type} className={`filter-chip ${filters.spaceType === type ? 'active' : ''}`}
+              onClick={() => setFilters({...filters, spaceType: filters.spaceType === type ? '' : type})}>
+              {tr[type]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="filter-group">
+        <h4>{tr.priceRange}</h4>
+        <div className="price-range">
+          <input type="number" placeholder={tr.minPrice} value={filters.minPrice || ''} onChange={e => setFilters({...filters, minPrice: e.target.value})} />
+          <span>-</span>
+          <input type="number" placeholder={tr.maxPrice} value={filters.maxPrice || ''} onChange={e => setFilters({...filters, maxPrice: e.target.value})} />
+        </div>
+      </div>
+
+      <div className="filter-group">
+        <h4>{tr.capacity}</h4>
+        <div className="filter-chips">
+          {[{k:'any',l:tr.any},{k:'small',l:tr.small},{k:'medium',l:tr.medium},{k:'large',l:tr.large},{k:'xlarge',l:tr.xlarge}].map(c => (
+            <button key={c.k} className={`filter-chip ${filters.capacity === c.k ? 'active' : ''}`}
+              onClick={() => setFilters({...filters, capacity: filters.capacity === c.k ? '' : c.k})}>
+              {c.l}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="filter-group">
+        <h4>{tr.district}</h4>
+        <div className="filter-chips">
+          {['olaya','kafd','malqa','mohammadiya','rabwa','sulaimaniya'].map(d => (
+            <button key={d} className={`filter-chip ${filters.district === d ? 'active' : ''}`}
+              onClick={() => setFilters({...filters, district: filters.district === d ? '' : d})}>
+              {tr[d]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="filter-group">
+        <h4>{tr.amenities}</h4>
+        {['wifi','av','parking','coffee','catering','whiteboard','receptionist','prayer'].map(a => (
+          <label key={a} className="filter-checkbox">
+            <input type="checkbox" checked={(filters.amenities || []).includes(a)} onChange={() => toggleAmenity(a)} />
+            <i className={`fas ${amenityIcons[a]}`} style={{color: 'var(--primary)', width: 20}}></i>
+            {tr[a]}
+          </label>
+        ))}
+      </div>
+
+      <div style={{display: 'flex', gap: 8}}>
+        <button className="btn btn-primary" style={{flex: 1}} onClick={() => {}}>{tr.applyFilters}</button>
+        <button className="btn btn-outline" onClick={() => setFilters({amenities:[]})}>{tr.clearAll}</button>
+      </div>
+    </div>
+  );
+}
+
+// ==================== FOOTER ====================
+function Footer({ setPage }) {
+  const { lang } = useLang();
+  const tr = translations[lang].footer;
+
+  return (
+    <footer className="footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <h3>{lang === 'ar' ? 'مكاني' : 'Makani'}</h3>
+            <p>{tr.desc}</p>
+            <div className="social-links">
+              <a href="#"><i className="fab fa-twitter"></i></a>
+              <a href="#"><i className="fab fa-linkedin-in"></i></a>
+              <a href="#"><i className="fab fa-instagram"></i></a>
+              <a href="#"><i className="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+          <div className="footer-col">
+            <h4>{tr.company}</h4>
+            <a onClick={() => { setPage('about'); window.scrollTo(0,0); }} style={{cursor:'pointer'}}>{tr.aboutUs}</a>
+            <a href="#">{tr.careers}</a>
+            <a href="#">{tr.press}</a>
+            <a href="#">{tr.blog}</a>
+          </div>
+          <div className="footer-col">
+            <h4>{tr.platform}</h4>
+            <a onClick={() => { setPage('explore'); window.scrollTo(0,0); }} style={{cursor:'pointer'}}>{tr.searchSpaces}</a>
+            <a onClick={() => { setPage('listSpace'); window.scrollTo(0,0); }} style={{cursor:'pointer'}}>{tr.listYourSpace}</a>
+            <a href="#">{tr.pricing}</a>
+            <a href="#">{tr.enterprise}</a>
+          </div>
+          <div className="footer-col">
+            <h4>{tr.support}</h4>
+            <a href="#">{tr.helpCenter}</a>
+            <a onClick={() => { setPage('contact'); window.scrollTo(0,0); }} style={{cursor:'pointer'}}>{tr.contactUs}</a>
+            <a href="#">{tr.terms}</a>
+            <a href="#">{tr.privacy}</a>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>{tr.copyright}</span>
+          <div style={{display:'flex', gap:16, alignItems:'center'}}>
+            <span style={{padding: '4px 10px', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 4, fontSize: 12}}>mada</span>
+            <span style={{padding: '4px 10px', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 4, fontSize: 12}}>VISA</span>
+            <span style={{padding: '4px 10px', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 4, fontSize: 12}}>MC</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+// ==================== SUCCESS MODAL ====================
+function SuccessModal({ onClose }) {
+  const { lang } = useLang();
+  const tr = translations[lang].success;
+  const ref = 'MKN-' + Math.random().toString(36).substr(2, 8).toUpperCase();
+
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal" onClick={e => e.stopPropagation()}>
+        <div className="success-icon"><i className="fas fa-check"></i></div>
+        <h2>{tr.title}</h2>
+        <p>{tr.message}</p>
+        <div style={{background: 'var(--gray-100)', padding: '12px 20px', borderRadius: 8, marginBottom: 24, fontSize: 14}}>
+          <strong>{tr.bookingRef}:</strong> {ref}
+        </div>
+        <button className="btn btn-primary btn-lg" style={{width: '100%'}} onClick={onClose}>
+          {tr.close}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ==================== TRUST BAR ====================
+function TrustBar() {
+  const { lang } = useLang();
+  const tr = translations[lang].trust;
+  const items = [
+    { icon: 'fa-shield-alt', title: tr.verified, desc: tr.verifiedDesc },
+    { icon: 'fa-lock', title: tr.secure, desc: tr.secureDesc },
+    { icon: 'fa-headset', title: tr.support, desc: tr.supportDesc },
+    { icon: 'fa-file-invoice', title: tr.corporate, desc: tr.corporateDesc },
+  ];
+  return (
+    <div className="trust-bar">
+      {items.map((item, i) => (
+        <div key={i} className="trust-item">
+          <i className={`fas ${item.icon}`}></i>
+          <div className="trust-text">
+            <h4>{item.title}</h4>
+            <p>{item.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ==================== HOME PAGE ====================
+function HomePage({ setPage, setSelectedListing }) {
+  const { lang } = useLang();
+  const tr = translations[lang];
+
+  return (
+    <div>
+      {/* Hero */}
+      <section className="hero">
+        <div className="container" style={{display:'flex', alignItems:'center', width:'100%'}}>
+          <div className="hero-content">
+            <div className="hero-badge">{tr.hero.badge}</div>
+            <h1>{tr.hero.title}</h1>
+            <p>{tr.hero.subtitle}</p>
+            <SearchBar onSearch={() => { setPage('explore'); window.scrollTo(0,0); }} />
+            <div className="hero-stats">
+              <div className="hero-stat"><div className="hero-stat-value">{tr.hero.stat1}</div><div className="hero-stat-label">{tr.hero.stat1Label}</div></div>
+              <div className="hero-stat"><div className="hero-stat-value">{tr.hero.stat2}</div><div className="hero-stat-label">{tr.hero.stat2Label}</div></div>
+              <div className="hero-stat"><div className="hero-stat-value">{tr.hero.stat3}</div><div className="hero-stat-label">{tr.hero.stat3Label}</div></div>
+            </div>
+          </div>
+          <div className="hero-visual">
+            <div className="hero-float-card"><div className="card-icon">🏢</div><div className="card-title">{lang === 'ar' ? 'برج كافد' : 'KAFD Tower'}</div><div className="card-sub">450 SAR/{lang === 'ar' ? 'ساعة' : 'hr'}</div></div>
+            <div className="hero-float-card"><div className="card-icon">⭐</div><div className="card-title">4.9 {lang === 'ar' ? 'تقييم' : 'Rating'}</div><div className="card-sub">2,800+ {lang === 'ar' ? 'حجز' : 'bookings'}</div></div>
+            <div className="hero-float-card"><div className="card-icon">🔒</div><div className="card-title">{lang === 'ar' ? 'دفع آمن' : 'Secure Pay'}</div><div className="card-sub">mada + VISA</div></div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Bar */}
+      <section className="section-padding bg-light">
+        <div className="container"><TrustBar /></div>
+      </section>
+
+      {/* How It Works */}
+      <section className="section-padding" id="how-it-works">
+        <div className="container">
+          <div className="section-header">
+            <div className="overline">{lang === 'ar' ? 'سهل وسريع' : 'Simple & Fast'}</div>
+            <h2>{tr.howItWorks.title}</h2>
+            <p>{tr.howItWorks.subtitle}</p>
+          </div>
+          <div className="steps-grid">
+            <div className="step-card"><div className="step-number">1</div><h3>{tr.howItWorks.step1Title}</h3><p>{tr.howItWorks.step1Desc}</p></div>
+            <div className="step-card"><div className="step-number">2</div><h3>{tr.howItWorks.step2Title}</h3><p>{tr.howItWorks.step2Desc}</p></div>
+            <div className="step-card"><div className="step-number">3</div><h3>{tr.howItWorks.step3Title}</h3><p>{tr.howItWorks.step3Desc}</p></div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Spaces */}
+      <section className="section-padding bg-light">
+        <div className="container">
+          <div className="section-header">
+            <div className="overline">{lang === 'ar' ? 'مختار لك' : 'Handpicked For You'}</div>
+            <h2>{lang === 'ar' ? 'المساحات المميزة' : 'Featured Spaces'}</h2>
+            <p>{lang === 'ar' ? 'أفضل المساحات التجارية المتاحة في الرياض' : 'Top-rated business spaces available in Riyadh right now'}</p>
+          </div>
+          <div className="featured-grid">
+            {listings.filter(l => l.featured).slice(0, 3).map(listing => (
+              <ListingCard key={listing.id} listing={listing} onClick={() => { setSelectedListing(listing); setPage('detail'); window.scrollTo(0,0); }} />
+            ))}
+          </div>
+          <div style={{textAlign:'center', marginTop: 40}}>
+            <button className="btn btn-outline btn-lg" onClick={() => { setPage('explore'); window.scrollTo(0,0); }}>
+              <i className="fas fa-th-large"></i> {lang === 'ar' ? 'عرض جميع المساحات' : 'View All Spaces'}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="section-padding">
+        <div className="container">
+          <div className="section-header">
+            <div className="overline">{lang === 'ar' ? 'آراء العملاء' : 'Testimonials'}</div>
+            <h2>{lang === 'ar' ? 'ماذا يقول عملاؤنا' : 'What Our Clients Say'}</h2>
+          </div>
+          <div className="testimonials-grid">
+            {testimonials.map((test, i) => (
+              <div key={i} className="testimonial-card">
+                <div className="stars">{Array(test.rating).fill(null).map((_,j) => <i key={j} className="fas fa-star"></i>)}</div>
+                <p>"{t(lang, test.text)}"</p>
+                <div className="author">
+                  <div className="avatar">{test.initials}</div>
+                  <div className="author-info"><h4>{t(lang, test.name)}</h4><span>{t(lang, test.role)}</span></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section style={{padding: '0 24px 60px'}}>
+        <div className="cta-section">
+          <h2>{tr.cta.title}</h2>
+          <p>{tr.cta.subtitle}</p>
+          <div className="cta-buttons">
+            <button className="btn btn-white btn-lg" onClick={() => { setPage('explore'); window.scrollTo(0,0); }}><i className="fas fa-search"></i> {tr.cta.explore}</button>
+            <button className="btn btn-accent btn-lg" onClick={() => { setPage('listSpace'); window.scrollTo(0,0); }}><i className="fas fa-plus-circle"></i> {tr.cta.listSpace}</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ==================== EXPLORE PAGE ====================
+function ExplorePage({ setPage, setSelectedListing }) {
+  const { lang } = useLang();
+  const tr = translations[lang];
+  const [category, setCategory] = React.useState('all');
+  const [filters, setFilters] = React.useState({ amenities: [] });
+  const [viewMode, setViewMode] = React.useState('grid');
+
+  const filtered = listings.filter(l => category === 'all' || l.type === category);
+
+  return (
+    <div style={{paddingTop: 72}}>
+      <div className="container">
+        <div style={{padding: '24px 0'}}>
+          <SearchBar compact onSearch={() => {}} />
+        </div>
+        <CategoriesBar activeCategory={category} setCategory={setCategory} />
+
+        <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', padding: '16px 0'}}>
+          <span style={{fontSize: 14, color: '#888'}}>{filtered.length} {lang === 'ar' ? 'مساحة' : 'spaces found'}</span>
+          <div style={{display:'flex', gap: 8}}>
+            <button className={`btn btn-sm ${viewMode === 'grid' ? 'btn-primary' : 'btn-outline'}`} onClick={() => setViewMode('grid')}><i className="fas fa-th-large"></i></button>
+            <button className={`btn btn-sm ${viewMode === 'map' ? 'btn-primary' : 'btn-outline'}`} onClick={() => setViewMode('map')}><i className="fas fa-map-marked-alt"></i></button>
+          </div>
+        </div>
+
+        {viewMode === 'map' && (
+          <div className="map-container" style={{marginBottom: 24}}>
+            <i className="fas fa-map-marked-alt"></i>
+            <span>{lang === 'ar' ? 'خريطة الرياض - قريباً' : 'Riyadh Map View - Coming Soon'}</span>
+            <span style={{fontSize: 12, opacity: 0.5}}>{lang === 'ar' ? 'سيتم دمج خرائط جوجل هنا' : 'Google Maps integration will be here'}</span>
+          </div>
+        )}
+
+        <div className="listings-layout">
+          <FiltersSidebar filters={filters} setFilters={setFilters} />
+          <div>
+            <div className="listings-grid">
+              {filtered.map(listing => (
+                <ListingCard key={listing.id} listing={listing} onClick={() => { setSelectedListing(listing); setPage('detail'); window.scrollTo(0,0); }} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ==================== DETAIL PAGE ====================
+function DetailPage({ listing, setPage }) {
+  const { lang } = useLang();
+  const tr = translations[lang];
+  const [duration, setDuration] = React.useState(2);
+
+  if (!listing) return null;
+
+  const subtotal = listing.price * duration;
+  const serviceFee = Math.round(subtotal * 0.05);
+  const vat = Math.round((subtotal + serviceFee) * 0.15);
+  const total = subtotal + serviceFee + vat;
+  const formatSAR = (n) => n.toLocaleString() + ' ' + (lang === 'ar' ? 'ر.س' : 'SAR');
+  const amenityLabels = tr.filters;
+
+  return (
+    <div className="detail-hero">
+      <div className="container">
+        {/* Back button */}
+        <div style={{padding: '16px 0'}}>
+          <button className="btn btn-outline btn-sm" onClick={() => { setPage('explore'); window.scrollTo(0,0); }}>
+            <i className={`fas fa-arrow-${lang === 'ar' ? 'right' : 'left'}`}></i> {lang === 'ar' ? 'العودة' : 'Back'}
+          </button>
+        </div>
+
+        {/* Gallery */}
+        <div className="detail-gallery">
+          <div className="gallery-main"><i className={`fas ${listing.icon}`}></i></div>
+          <div className="gallery-side">
+            <div><i className="fas fa-image"></i></div>
+            <div><i className="fas fa-image"></i></div>
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="detail-content">
+          <div className="detail-info">
+            <h1>{t(lang, listing.title)}</h1>
+            <div className="meta">
+              <span><i className="fas fa-map-marker-alt"></i> {t(lang, listing.district)}</span>
+              <span><i className="fas fa-star" style={{color:'var(--accent)'}}></i> {listing.rating} ({listing.reviewCount} {tr.listing.reviews})</span>
+              <span><i className="fas fa-users"></i> {tr.listing.capacity}: {listing.capacity}</span>
+              <span><i className="fas fa-building"></i> {t(lang, listing.company)}</span>
+            </div>
+
+            <div className="detail-section">
+              <h2>{tr.detail.overview}</h2>
+              <p>{t(lang, listing.description)}</p>
+            </div>
+
+            <div className="detail-section">
+              <h2>{tr.detail.amenities}</h2>
+              <div className="amenities-grid">
+                {listing.amenities.map(a => (
+                  <div key={a} className="amenity-item">
+                    <i className={`fas ${amenityIcons[a]}`}></i>
+                    <span>{amenityLabels[a]}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="detail-section">
+              <h2>{tr.detail.location}</h2>
+              <div className="map-container">
+                <i className="fas fa-map-marked-alt"></i>
+                <span>{t(lang, listing.district)}</span>
+              </div>
+            </div>
+
+            <div className="detail-section">
+              <h2>{tr.detail.host}</h2>
+              <div style={{display:'flex', alignItems:'center', gap: 16}}>
+                <div style={{width: 56, height: 56, borderRadius: '50%', background: 'var(--primary-light)', display:'flex', alignItems:'center', justifyContent:'center', fontSize: 20, color:'var(--primary)', fontWeight: 700}}>
+                  {t(lang, listing.company).charAt(0)}
+                </div>
+                <div>
+                  <h4 style={{fontWeight: 700}}>{t(lang, listing.company)}</h4>
+                  <span style={{fontSize: 13, color: '#888'}}><i className="fas fa-check-circle" style={{color:'var(--primary)', marginRight: 4}}></i> {lang === 'ar' ? 'شركة موثقة' : 'Verified Company'}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Booking Card */}
+          <div className="booking-card">
+            <div className="price-display">
+              {formatSAR(listing.price)} <span>{listing.priceUnit === 'hour' ? tr.listing.perHour : listing.priceUnit === 'day' ? tr.listing.perDay : tr.listing.perMonth}</span>
+            </div>
+
+            <div className="booking-dates" style={{marginBottom: 16}}>
+              <div className="booking-form-group">
+                <label>{tr.detail.selectDate}</label>
+                <input type="date" />
+              </div>
+              <div className="booking-form-group">
+                <label>{tr.detail.selectTime}</label>
+                <input type="time" defaultValue="09:00" />
+              </div>
+            </div>
+
+            <div className="booking-form-group">
+              <label>{tr.detail.duration} ({listing.priceUnit === 'hour' ? tr.detail.hours : listing.priceUnit === 'day' ? (lang==='ar'?'أيام':'days') : (lang==='ar'?'أشهر':'months')})</label>
+              <select value={duration} onChange={e => setDuration(Number(e.target.value))}>
+                {[1,2,3,4,5,6,7,8].map(n => <option key={n} value={n}>{n}</option>)}
+              </select>
+            </div>
+
+            <div className="booking-form-group">
+              <label>{tr.detail.companyName}</label>
+              <input type="text" placeholder={lang === 'ar' ? 'اسم شركتك' : 'Your company name'} />
+            </div>
+
+            <div className="booking-form-group">
+              <label>{tr.detail.companyEmail}</label>
+              <input type="email" placeholder="name@company.com" />
+            </div>
+
+            <div className="booking-summary">
+              <div className="line"><span>{formatSAR(listing.price)} x {duration} {listing.priceUnit === 'hour' ? tr.detail.hours : listing.priceUnit === 'day' ? (lang==='ar'?'أيام':'days') : (lang==='ar'?'أشهر':'months')}</span><span>{formatSAR(subtotal)}</span></div>
+              <div className="line"><span>{tr.detail.serviceFee}</span><span>{formatSAR(serviceFee)}</span></div>
+              <div className="line"><span>{tr.detail.vat}</span><span>{formatSAR(vat)}</span></div>
+              <div className="line total"><span>{tr.detail.total}</span><span>{formatSAR(total)}</span></div>
+            </div>
+
+            <button className="btn btn-primary btn-lg" style={{width:'100%', marginBottom: 12}} onClick={() => { setPage('payment'); window.scrollTo(0,0); }}>
+              {tr.detail.reserve}
+            </button>
+            <p style={{textAlign:'center', fontSize:12, color:'#888'}}><i className="fas fa-bolt" style={{color:'var(--accent)', marginRight: 4}}></i>{tr.detail.instantBook}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ==================== PAYMENT PAGE ====================
+function PaymentPage({ listing, setPage, setShowSuccess }) {
+  const { lang } = useLang();
+  const tr = translations[lang];
+
+  if (!listing) return null;
+
+  const total = listing.price * 2;
+  const serviceFee = Math.round(total * 0.05);
+  const vat = Math.round((total + serviceFee) * 0.15);
+  const grandTotal = total + serviceFee + vat;
+  const formatSAR = (n) => n.toLocaleString() + ' ' + (lang === 'ar' ? 'ر.س' : 'SAR');
+
+  return (
+    <div className="payment-page">
+      <div className="payment-container">
+        <div>
+          {/* Company Info */}
+          <div className="payment-form-card" style={{marginBottom: 24}}>
+            <h2><i className="fas fa-building" style={{color:'var(--primary)', marginRight: 8}}></i>{tr.payment.companyInfo}</h2>
+            <div className="booking-form-group">
+              <label>{tr.payment.companyName}</label>
+              <input type="text" placeholder={lang === 'ar' ? 'اسم الشركة' : 'Company Legal Name'} />
+            </div>
+            <div className="form-row">
+              <div className="booking-form-group">
+                <label>{tr.payment.crNumber}</label>
+                <input type="text" placeholder="10XXXXXXXX" />
+              </div>
+              <div className="booking-form-group">
+                <label>{tr.payment.companyEmail}</label>
+                <input type="email" placeholder="finance@company.com" />
+              </div>
+            </div>
+            <div className="booking-form-group">
+              <label>{tr.payment.billingAddress}</label>
+              <input type="text" placeholder={lang === 'ar' ? 'عنوان الفاتورة' : 'Billing Address, Riyadh'} />
+            </div>
+          </div>
+
+          {/* Payment Method */}
+          <div className="payment-form-card">
+            <h2><i className="fas fa-credit-card" style={{color:'var(--primary)', marginRight: 8}}></i>{tr.payment.paymentMethod}</h2>
+            <div className="card-brands">
+              <div className="card-brand" style={{color:'#1a5276', fontWeight:800}}>mada</div>
+              <div className="card-brand" style={{color:'#1a237e'}}>VISA</div>
+              <div className="card-brand" style={{color:'#ff6f00'}}>MC</div>
+              <div className="card-brand" style={{color:'#2196f3'}}>AMEX</div>
+            </div>
+            <div className="booking-form-group">
+              <label>{tr.payment.cardNumber}</label>
+              <div className="card-input-group">
+                <input type="text" placeholder="XXXX XXXX XXXX XXXX" maxLength="19" />
+                <i className="fas fa-credit-card"></i>
+              </div>
+            </div>
+            <div className="form-row">
+              <div className="booking-form-group">
+                <label>{tr.payment.expiry}</label>
+                <input type="text" placeholder="MM/YY" maxLength="5" />
+              </div>
+              <div className="booking-form-group">
+                <label>{tr.payment.cvv}</label>
+                <div className="card-input-group">
+                  <input type="text" placeholder="XXX" maxLength="4" />
+                  <i className="fas fa-lock"></i>
+                </div>
+              </div>
+            </div>
+            <div className="booking-form-group">
+              <label>{tr.payment.cardName}</label>
+              <input type="text" placeholder={lang === 'ar' ? 'الاسم كما يظهر على البطاقة' : 'Name as it appears on card'} />
+            </div>
+
+            <button className="btn btn-primary btn-lg" style={{width:'100%', marginTop: 16}} onClick={() => setShowSuccess(true)}>
+              <i className="fas fa-lock"></i> {tr.payment.confirm} - {formatSAR(grandTotal)}
+            </button>
+            <p style={{textAlign:'center', fontSize: 12, color: '#888', marginTop: 12}}>
+              <i className="fas fa-shield-alt" style={{color:'var(--primary)', marginRight: 4}}></i>
+              {tr.payment.secure}
+            </p>
+          </div>
+        </div>
+
+        {/* Order Summary */}
+        <div className="order-summary">
+          <h3>{tr.payment.orderSummary}</h3>
+          <div className="order-item">
+            <div className="order-item-img"><i className={`fas ${listing.icon}`}></i></div>
+            <div className="order-item-info">
+              <h4>{t(lang, listing.title)}</h4>
+              <p>{t(lang, listing.district)}</p>
+              <p>{t(lang, listing.company)}</p>
+            </div>
+          </div>
+          <div className="booking-summary" style={{background:'transparent', padding: '16px 0'}}>
+            <div className="line"><span>{formatSAR(listing.price)} x 2</span><span>{formatSAR(total)}</span></div>
+            <div className="line"><span>{tr.detail.serviceFee}</span><span>{formatSAR(serviceFee)}</span></div>
+            <div className="line"><span>{tr.detail.vat}</span><span>{formatSAR(vat)}</span></div>
+            <div className="line total"><span>{tr.detail.total}</span><span>{formatSAR(grandTotal)}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ==================== HOW IT WORKS PAGE ====================
+function HowItWorksPage({ setPage }) {
+  const { lang } = useLang();
+  const tr = translations[lang];
+
+  return (
+    <div style={{paddingTop: 72}}>
+      <section className="section-padding">
+        <div className="container">
+          <div className="section-header">
+            <div className="overline">{lang === 'ar' ? 'كيف يعمل' : 'How It Works'}</div>
+            <h2>{tr.howItWorks.title}</h2>
+            <p>{tr.howItWorks.subtitle}</p>
+          </div>
+          <div className="steps-grid">
+            <div className="step-card" style={{background:'var(--gray-100)', borderRadius:16, padding:40}}>
+              <div className="step-number">1</div>
+              <h3>{tr.howItWorks.step1Title}</h3>
+              <p>{tr.howItWorks.step1Desc}</p>
+              <div style={{marginTop:20}}><i className="fas fa-search" style={{fontSize:48, color:'var(--primary)', opacity:0.2}}></i></div>
+            </div>
+            <div className="step-card" style={{background:'var(--gray-100)', borderRadius:16, padding:40}}>
+              <div className="step-number">2</div>
+              <h3>{tr.howItWorks.step2Title}</h3>
+              <p>{tr.howItWorks.step2Desc}</p>
+              <div style={{marginTop:20}}><i className="fas fa-credit-card" style={{fontSize:48, color:'var(--primary)', opacity:0.2}}></i></div>
+            </div>
+            <div className="step-card" style={{background:'var(--gray-100)', borderRadius:16, padding:40}}>
+              <div className="step-number">3</div>
+              <h3>{tr.howItWorks.step3Title}</h3>
+              <p>{tr.howItWorks.step3Desc}</p>
+              <div style={{marginTop:20}}><i className="fas fa-handshake" style={{fontSize:48, color:'var(--primary)', opacity:0.2}}></i></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* For Companies */}
+      <section className="section-padding bg-light">
+        <div className="container">
+          <div className="section-header">
+            <div className="overline">{lang === 'ar' ? 'للشركات' : 'For Companies'}</div>
+            <h2>{lang === 'ar' ? 'حقق دخلاً من مساحتك الفارغة' : 'Monetize Your Empty Space'}</h2>
+            <p>{lang === 'ar' ? 'شركتك لديها مساحات غير مستخدمة؟ حوّلها إلى مصدر دخل' : 'Does your company have unused space? Turn it into a revenue stream'}</p>
+          </div>
+          <div className="steps-grid">
+            <div className="step-card">
+              <div className="step-number" style={{background:'#fff3e0', color:'var(--accent)'}}><i className="fas fa-camera"></i></div>
+              <h3>{lang === 'ar' ? 'صوّر مساحتك' : 'Photograph Your Space'}</h3>
+              <p>{lang === 'ar' ? 'التقط صوراً لمساحتك وأضف التفاصيل والمرافق المتاحة' : 'Take photos of your space and add details about amenities and availability'}</p>
+            </div>
+            <div className="step-card">
+              <div className="step-number" style={{background:'#fff3e0', color:'var(--accent)'}}><i className="fas fa-tag"></i></div>
+              <h3>{lang === 'ar' ? 'حدد سعرك' : 'Set Your Price'}</h3>
+              <p>{lang === 'ar' ? 'اختر أسعارك حسب الساعة أو اليوم أو الشهر. تحكم كامل' : 'Choose your hourly, daily, or monthly rates. Full control over pricing'}</p>
+            </div>
+            <div className="step-card">
+              <div className="step-number" style={{background:'#fff3e0', color:'var(--accent)'}}><i className="fas fa-money-bill-wave"></i></div>
+              <h3>{lang === 'ar' ? 'ابدأ الربح' : 'Start Earning'}</h3>
+              <p>{lang === 'ar' ? 'استقبل الحجوزات واحصل على أموالك مباشرة في حسابك' : 'Receive bookings and get paid directly to your bank account'}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section style={{padding: '0 24px 60px'}}>
+        <div className="cta-section">
+          <h2>{tr.cta.title}</h2>
+          <p>{tr.cta.subtitle}</p>
+          <div className="cta-buttons">
+            <button className="btn btn-white btn-lg" onClick={() => { setPage('explore'); window.scrollTo(0,0); }}><i className="fas fa-search"></i> {tr.cta.explore}</button>
+            <button className="btn btn-accent btn-lg" onClick={() => { setPage('listSpace'); window.scrollTo(0,0); }}><i className="fas fa-plus-circle"></i> {tr.cta.listSpace}</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ==================== LIST YOUR SPACE PAGE ====================
+function ListSpacePage({ setPage }) {
+  const { lang } = useLang();
+  const tr = translations[lang].listSpacePage;
+
+  return (
+    <div>
+      <section className="list-space-hero">
+        <div className="container">
+          <h1>{tr.title}</h1>
+          <p>{tr.subtitle}</p>
+          <div style={{marginTop: 32, display:'flex', gap:16, flexWrap:'wrap'}}>
+            <button className="btn btn-lg" style={{background:'white', color:'var(--accent)', fontWeight:700}}><i className="fas fa-rocket"></i> {tr.getStarted}</button>
+            <button className="btn btn-lg" style={{border:'2px solid white', color:'white'}}>{tr.learnMore}</button>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-padding">
+        <div className="container">
+          <div className="section-header">
+            <div className="overline">{lang === 'ar' ? 'لماذا مكاني' : 'Why Makani'}</div>
+            <h2>{lang === 'ar' ? 'كل ما تحتاجه لتبدأ' : 'Everything You Need to Get Started'}</h2>
+          </div>
+          <div className="benefits-grid">
+            {[
+              { icon: 'fa-coins', title: tr.benefit1Title, desc: tr.benefit1Desc },
+              { icon: 'fa-sliders-h', title: tr.benefit2Title, desc: tr.benefit2Desc },
+              { icon: 'fa-user-check', title: tr.benefit3Title, desc: tr.benefit3Desc },
+              { icon: 'fa-lock', title: tr.benefit4Title, desc: tr.benefit4Desc },
+              { icon: 'fa-chart-bar', title: tr.benefit5Title, desc: tr.benefit5Desc },
+              { icon: 'fa-headset', title: tr.benefit6Title, desc: tr.benefit6Desc },
+            ].map((b, i) => (
+              <div key={i} className="benefit-card">
+                <i className={`fas ${b.icon}`}></i>
+                <h3>{b.title}</h3>
+                <p>{b.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Earnings Calculator */}
+      <section className="section-padding bg-light">
+        <div className="container">
+          <div className="section-header">
+            <div className="overline">{lang === 'ar' ? 'احسب أرباحك' : 'Earnings Calculator'}</div>
+            <h2>{lang === 'ar' ? 'كم يمكنك أن تربح؟' : 'How Much Could You Earn?'}</h2>
+          </div>
+          <div style={{maxWidth:500, margin:'0 auto', background:'white', borderRadius:16, padding:32, boxShadow:'0 4px 12px rgba(0,0,0,0.1)'}}>
+            <div className="booking-form-group">
+              <label>{lang === 'ar' ? 'عدد المساحات' : 'Number of Spaces'}</label>
+              <input type="number" defaultValue="3" min="1" />
+            </div>
+            <div className="booking-form-group">
+              <label>{lang === 'ar' ? 'متوسط السعر بالساعة (ريال)' : 'Avg Price per Hour (SAR)'}</label>
+              <input type="number" defaultValue="200" min="50" />
+            </div>
+            <div className="booking-form-group">
+              <label>{lang === 'ar' ? 'ساعات الحجز المتوقعة/الشهر' : 'Expected Booking Hours/Month'}</label>
+              <input type="number" defaultValue="80" min="1" />
+            </div>
+            <div style={{background:'var(--primary-light)', padding:20, borderRadius:12, textAlign:'center', marginTop:16}}>
+              <p style={{fontSize:14, color:'var(--gray-500)', marginBottom:4}}>{lang === 'ar' ? 'الأرباح الشهرية المتوقعة' : 'Estimated Monthly Earnings'}</p>
+              <p style={{fontSize:36, fontWeight:800, color:'var(--primary)'}}>48,000 {lang === 'ar' ? 'ر.س' : 'SAR'}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ==================== ABOUT PAGE ====================
+function AboutPage() {
+  const { lang } = useLang();
+  const tr = translations[lang].about;
+
+  return (
+    <div>
+      <section className="about-hero">
+        <div className="container">
+          <div>
+            <div className="overline" style={{color:'var(--primary)', fontWeight:700, fontSize:13, letterSpacing:2, marginBottom:12}}>{lang === 'ar' ? 'عن مكاني' : 'About Makani'}</div>
+            <h1>{tr.title}</h1>
+            <p style={{marginTop:16}}>{tr.subtitle}</p>
+          </div>
+          <div className="about-visual"><i className="fas fa-city"></i></div>
+        </div>
+      </section>
+
+      <section className="section-padding">
+        <div className="container">
+          <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:48}}>
+            <div>
+              <h2 style={{fontSize:24, fontWeight:800, marginBottom:12, color:'var(--primary)'}}>{tr.mission}</h2>
+              <p style={{color:'var(--gray-700)', lineHeight:1.8}}>{tr.missionText}</p>
+            </div>
+            <div>
+              <h2 style={{fontSize:24, fontWeight:800, marginBottom:12, color:'var(--accent)'}}>{tr.vision}</h2>
+              <p style={{color:'var(--gray-700)', lineHeight:1.8}}>{tr.visionText}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="section-padding bg-light">
+        <div className="container">
+          <div style={{display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:32, textAlign:'center'}}>
+            {[
+              {val: '500+', label: lang === 'ar' ? 'مساحة مدرجة' : 'Spaces Listed'},
+              {val: '120+', label: lang === 'ar' ? 'شركة شريكة' : 'Partner Companies'},
+              {val: '2,800+', label: lang === 'ar' ? 'حجز مكتمل' : 'Bookings Completed'},
+              {val: '98%', label: lang === 'ar' ? 'رضا العملاء' : 'Client Satisfaction'},
+            ].map((s,i) => (
+              <div key={i}>
+                <div style={{fontSize:40, fontWeight:800, color:'var(--primary)'}}>{s.val}</div>
+                <div style={{fontSize:14, color:'var(--gray-500)', marginTop:4}}>{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Team */}
+      <section className="section-padding">
+        <div className="container">
+          <div className="section-header">
+            <div className="overline">{lang === 'ar' ? 'الفريق' : 'Our Team'}</div>
+            <h2>{lang === 'ar' ? 'تعرف على فريق مكاني' : 'Meet the Makani Team'}</h2>
+          </div>
+          <div className="team-grid">
+            {teamMembers.map((m, i) => (
+              <div key={i} className="team-card">
+                <div className="team-avatar">{m.initials}</div>
+                <h3>{t(lang, m.name)}</h3>
+                <p>{t(lang, m.role)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ==================== CONTACT PAGE ====================
+function ContactPage() {
+  const { lang } = useLang();
+  const tr = translations[lang].contact;
+
+  return (
+    <div className="contact-page">
+      <div className="container section-padding">
+        <div className="contact-grid">
+          <div className="contact-info">
+            <h1>{tr.title}</h1>
+            <p>{tr.subtitle}</p>
+
+            <div className="contact-detail">
+              <div className="icon"><i className="fas fa-map-marker-alt"></i></div>
+              <div><h4>{lang === 'ar' ? 'العنوان' : 'Address'}</h4><p>{tr.address}</p></div>
+            </div>
+            <div className="contact-detail">
+              <div className="icon"><i className="fas fa-phone"></i></div>
+              <div><h4>{lang === 'ar' ? 'الهاتف' : 'Phone'}</h4><p>{tr.phone}</p></div>
+            </div>
+            <div className="contact-detail">
+              <div className="icon"><i className="fas fa-envelope"></i></div>
+              <div><h4>{lang === 'ar' ? 'البريد الإلكتروني' : 'Email'}</h4><p>{tr.email}</p></div>
+            </div>
+            <div className="contact-detail">
+              <div className="icon"><i className="fas fa-clock"></i></div>
+              <div><h4>{tr.officeHours}</h4><p>{tr.officeHoursText}</p></div>
+            </div>
+
+            {/* Map placeholder */}
+            <div className="map-container" style={{marginTop: 24}}>
+              <i className="fas fa-map-marked-alt"></i>
+              <span>{lang === 'ar' ? 'حي العليا، الرياض' : 'Olaya District, Riyadh'}</span>
+            </div>
+          </div>
+
+          <div className="contact-form-card">
+            <h2>{tr.formTitle}</h2>
+            <div className="booking-form-group">
+              <label>{tr.name}</label>
+              <input type="text" placeholder={lang === 'ar' ? 'اسمك الكامل' : 'Your full name'} />
+            </div>
+            <div className="booking-form-group">
+              <label>{tr.emailField}</label>
+              <input type="email" placeholder="name@company.com" />
+            </div>
+            <div className="booking-form-group">
+              <label>{tr.subject}</label>
+              <input type="text" placeholder={lang === 'ar' ? 'موضوع رسالتك' : 'What is this about?'} />
+            </div>
+            <div className="booking-form-group">
+              <label>{tr.message}</label>
+              <textarea rows="5" placeholder={lang === 'ar' ? 'اكتب رسالتك هنا...' : 'Type your message here...'} style={{resize:'vertical'}}></textarea>
+            </div>
+            <button className="btn btn-primary btn-lg" style={{width:'100%'}}>
+              <i className="fas fa-paper-plane"></i> {tr.send}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ==================== MAIN APP ====================
+function App() {
+  const [lang, setLang] = React.useState('en');
+  const [page, setPage] = React.useState('home');
+  const [selectedListing, setSelectedListing] = React.useState(null);
+  const [showSuccess, setShowSuccess] = React.useState(false);
+
+  const renderPage = () => {
+    switch (page) {
+      case 'home':
+        return <HomePage setPage={setPage} setSelectedListing={setSelectedListing} />;
+      case 'explore':
+        return <ExplorePage setPage={setPage} setSelectedListing={setSelectedListing} />;
+      case 'detail':
+        return <DetailPage listing={selectedListing} setPage={setPage} />;
+      case 'payment':
+        return <PaymentPage listing={selectedListing} setPage={setPage} setShowSuccess={setShowSuccess} />;
+      case 'howItWorks':
+        return <HowItWorksPage setPage={setPage} />;
+      case 'listSpace':
+        return <ListSpacePage setPage={setPage} />;
+      case 'about':
+        return <AboutPage />;
+      case 'contact':
+        return <ContactPage />;
+      default:
+        return <HomePage setPage={setPage} setSelectedListing={setSelectedListing} />;
+    }
+  };
+
+  return (
+    <LangContext.Provider value={{ lang, setLang }}>
+      <Navbar currentPage={page} setPage={setPage} />
+      <main>{renderPage()}</main>
+      <Footer setPage={setPage} />
+      {showSuccess && (
+        <SuccessModal onClose={() => { setShowSuccess(false); setPage('home'); window.scrollTo(0,0); }} />
+      )}
+    </LangContext.Provider>
+  );
+}
+
+// ==================== MOUNT ====================
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+
+    </script>
+</body>
+</html>
